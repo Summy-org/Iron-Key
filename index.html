@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iron Key Syndicate: jailbreaks for locked-down devices</title>
+<meta name="description" content="Open-source jailbreak tools for devices you own. Signed releases, reversible changes, source on GitHub.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top"><img src="logo.svg" alt="" width="40" height="21"><span>IRON KEY SYNDICATE</span></a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#cli">CLI</a>
+    <a href="#download">Download</a>
+    <a href="https://github.com/ironkey-syndicate">GitHub</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <h1>Locked devices are not finished devices.</h1>
+    <p class="lede">Iron Key Syndicate publishes open-source jailbreaks for hardware you own. Every release is signed, every change can be undone.</p>
+    <div class="btns">
+      <a class="btn" href="#download">Download</a>
+      <a class="btn alt" href="https://github.com/ironkey-syndicate">Read the source</a>
+    </div>
+
+    <div class="window" aria-label="Device picker preview">
+      <div class="chrome"><i></i><i></i><i></i><span>Iron Key: choose a device class</span></div>
+      <div class="stage">
+        <svg id="stack" viewBox="0 0 420 220" role="group" aria-label="Device classes"></svg>
+        <div class="readout" aria-live="polite">
+          <h2 id="rt">Phones</h2>
+          <p id="rp">Handsets locked to a carrier or a single app store.</p>
+          <a href="#download" class="mini">See the phone release</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="features">
+    <h2>Take back the device, keep your settings</h2>
+    <p class="sect">Tools are built around one idea: you should be able to go back to stock at any time.</p>
+    <div class="trio">
+      <article><h3>Restore point</h3><p>A full snapshot is saved before any change. One command returns the device to how it shipped.</p></article>
+      <article><h3>Signed releases</h3><p>Each download carries a signature and a checksum, so you can confirm it came from us.</p></article>
+      <article><h3>Offline mode</h3><p>Download once, then run without a connection. Nothing phones home.</p></article>
+      <article><h3>Device check</h3><p>The tool reads your exact model and software version and stops if it is not supported.</p></article>
+    </div>
+  </section>
+
+  <section class="band alt">
+    <h2>One stack, six device classes</h2>
+    <p class="sect">Phones, tablets, consoles, laptops, readers and streamers. Each class has its own release and its own notes.</p>
+    <div class="ingots" aria-hidden="true">
+      <span>Phones</span><span>Tablets</span><span>Consoles</span><span>Laptops</span><span>Readers</span><span>Streamers</span>
+    </div>
+  </section>
+
+  <section class="band" id="why">
+    <h2>Built for people who read the source</h2>
+    <div class="grid6">
+      <article><h3>Open source</h3><p>Every line is on GitHub. Audit it, fork it, send a patch.</p></article>
+      <article><h3>Reversible</h3><p>Restore points mean a bad run costs you minutes, not a device.</p></article>
+      <article><h3>Self-contained</h3><p>Each release is a single folder. Copy it, archive it, share it.</p></article>
+      <article><h3>Clear changelogs</h3><p>Release notes list exactly what changed on the device.</p></article>
+      <article><h3>Checksummed</h3><p>Verify any file against the published hash before you run it.</p></article>
+      <article><h3>Community notes</h3><p>Per-model guides written by the people who used them.</p></article>
+    </div>
+  </section>
+
+  <section class="band alt" id="cli">
+    <h2>Terminal first</h2>
+    <p class="sect">Every step is a command, so you can script it. The commands below are a preview of the planned interface.</p>
+    <pre class="term" aria-label="Example terminal session"><code><b>$</b> ikey detect
+Found: handset, model supported
+<b>$</b> ikey backup --out ./restore-point
+Restore point saved.
+<b>$</b> ikey verify release.ikey
+Signature OK.
+<b>$</b> ikey apply release.ikey
+Done. Run <i>ikey restore</i> to undo.</code></pre>
+  </section>
+
+  <section class="band cta" id="download">
+    <h2>Ready to open it up?</h2>
+    <p class="sect">Releases live on GitHub. Pick your device class and follow its guide.</p>
+    <a class="btn" href="https://github.com/ironkey-syndicate/releases">Download from GitHub</a>
+    <p class="note">Use these tools only on devices you own or are allowed to modify. Check the rules where you live.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div><h4>Product</h4><a href="#download">Download</a><a href="#cli">CLI</a></div>
+    <div><h4>Guides</h4><a href="#features">Restore points</a><a href="#why">Verifying releases</a></div>
+    <div><h4>Resources</h4><a href="https://github.com/ironkey-syndicate">GitHub</a><a href="https://github.com/ironkey-syndicate/issues">Issues</a></div>
+    <div><h4>Legal</h4><p>Not affiliated with any device maker. All trademarks belong to their owners.</p></div>
+  </div>
+  <p class="fine">Iron Key Syndicate</p>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>
