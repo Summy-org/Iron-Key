@@ -16,10 +16,11 @@ Some devices — school laptops, work machines, locked-down tablets — block sp
 
 | Product | Status | What it does |
 |---|---|---|
-| **IronKey Blox** | In development | An alternative way to play Roblox on devices where Roblox itself is blocked. |
-| **IronKey VM** | In development | A virtual machine that lets you run other software on a restricted device. |
+| **IronKey Blox** | Early build (macOS) | An alternative way to play Roblox on devices where Roblox itself is blocked. Needs manual setup; tutorial coming soon. |
+| **IronKey VM** | v1.2.0 (macOS) | A virtual machine that lets you run other software on a restricted device. Needs manual setup; tutorial coming soon. |
+| **IronKey Zero** | Available | A custom Minecraft launcher. Self-contained, no setup required. |
 
-Both are pre-release. Visit the site for current status, and watch this repo or its Issues tab for updates. More tools for other blocked software are planned.
+Visit the site for current status, and watch this repo or its Issues tab for updates. More tools for other blocked software are planned.
 
 ## Use responsibly
 

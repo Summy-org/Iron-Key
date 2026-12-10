@@ -31,15 +31,23 @@
     <span class="eyebrow">Early build</span>
     <h1>IronKey Blox</h1>
     <p class="lede">An alternative way to play Roblox on devices where Roblox itself is blocked.</p>
-    <div class="notice">
-      <strong>Before you download:</strong> this build won't run right out of the box — some manual setup is required first, and a full step-by-step tutorial is coming soon. Only download it now if you're comfortable figuring out the setup yourself in the meantime.
-    </div>
     <span class="platform">macOS only</span>
     <div class="btns">
-      <a class="btn" href="downloads/IronKey-Roblox-Launcher.zip" download>Download IronKey Blox</a>
+      <button type="button" class="btn" onclick="document.getElementById('setup-notice').showModal()">Download IronKey Blox</button>
       <a class="btn alt" href="https://github.com/Summy-org/Iron-Key">Follow progress on GitHub</a>
     </div>
   </section>
+
+  <dialog class="confirm" id="setup-notice">
+    <div class="inner">
+      <h3>Before you download</h3>
+      <p>This build won't run right out of the box — some manual setup is required first, and a full step-by-step tutorial is coming soon. Only continue if you're comfortable figuring out the setup yourself in the meantime.</p>
+      <div class="dialog-btns">
+        <button type="button" class="btn alt" onclick="document.getElementById('setup-notice').close()">Cancel</button>
+        <a class="btn" href="downloads/IronKey-Roblox-Launcher.zip" download onclick="document.getElementById('setup-notice').close()">Continue to download</a>
+      </div>
+    </div>
+  </dialog>
 
   <section class="band alt">
     <h2>What to expect</h2>
@@ -49,10 +57,10 @@
 
 <footer>
   <div class="cols">
-    <div><h4>Products</h4><a href="blox.html">IronKey Blox</a><a href="vm.html">IronKey VM</a></div>
+    <div><h4>Products</h4><a href="blox.html">IronKey Blox</a><a href="vm.html">IronKey VM</a><a href="zero.html">IronKey Zero</a></div>
     <div><h4>About</h4><a href="index.html#about">Why Iron Key Syndicate</a></div>
     <div><h4>Resources</h4><a href="https://github.com/Summy-org/Iron-Key">GitHub</a><a href="https://github.com/Summy-org/Iron-Key/issues">Issues</a></div>
-    <div><h4>Legal</h4><p>Not affiliated with Roblox Corporation or any other software maker. All trademarks belong to their owners.</p></div>
+    <div><h4>Legal</h4><p>Not affiliated with Roblox Corporation, Mojang, Microsoft, or any other software maker. All trademarks belong to their owners.</p></div>
   </div>
   <p class="fine">Iron Key Syndicate</p>
 </footer>
