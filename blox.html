@@ -1,110 +1,82 @@
 <!DOCTYPE html>
-<html lang=en>
-
+<html lang="en">
 <head>
-  <meta charset=utf-8>
-  <meta name=viewport content=width=device-width, initial-scale=1,
-    viewport-fit=cover>
-  <title>IronKey Blox — Iron Key Syndicate</title>
-  <meta name=description content=IronKey Blox is an alternative way to play
-    Roblox on devices where Roblox is blocked. Coming soon from Iron Key
-    Syndicate.>
-  <meta property=og:title content=IronKey Blox — Iron Key Syndicate>
-  <meta property=og:description content=An alternative way to play Roblox on
-    devices where Roblox itself is blocked.>
-  <meta property=og:image content=https://summy-org.github.io/Iron-Key/og.jpg>
-  <meta property=og:type content=website>
-  <meta name=twitter:card content=summary_large_image>
-  <link rel=icon href=icon.png>
-  <link rel=stylesheet
-    href=https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@400;500;600&display=swap>
-  <link rel=stylesheet href=style.css>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IronKey Blox — Iron Key Syndicate</title>
+<meta name="description" content="IronKey Blox is an alternative way to play Roblox on devices where Roblox is blocked. Coming soon from Iron Key Syndicate.">
+<meta property="og:title" content="IronKey Blox — Iron Key Syndicate">
+<meta property="og:description" content="An alternative way to play Roblox on devices where Roblox itself is blocked.">
+<meta property="og:image" content="https://summy-org.github.io/Iron-Key/og.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
 </head>
+<body class="subpage">
+<header class="bar">
+  <a class="brand" href="index.html#top"><img src="icon.png" alt="Iron Key Syndicate"><span>IRON KEY SYNDICATE</span></a>
+  <nav aria-label="Main">
+    <a href="index.html#products">Products</a>
+    <a href="index.html#about">About</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="https://discord.gg/Qe9RcwY4C">Discord</a>
+    <a href="https://github.com/Summy-org/Iron-Key">GitHub</a>
+  </nav>
+</header>
 
-<body class=subpage>
-  <header class=bar> <a class=brand href=index.html#top><img src=icon.png
-        alt=Iron Key Syndicate><span>IRON KEY SYNDICATE</span></a>
-    <nav aria-label=Main> <a href=index.html#products>Products</a> <a
-        href=index.html#about>About</a> <a href=changelog.html>Changelog</a> <a
-        href=https://discord.gg/Qe9RcwY4C>Discord</a> <a
-        href=https://github.com/Summy-org/Iron-Key>GitHub</a> </nav>
-  </header>
-  <main id=top>
-    <section class=hero> <a class=back href=index.html>&larr; Back to Iron Key
-        Syndicate</a><br> <img class=mark-lg src=blox-icon.png alt=> <span
-        class=eyebrow>Early build</span>
-      <h1>IronKey Blox</h1>
-      <p class=lede>An alternative way to play Roblox on devices where Roblox
-        itself is blocked.</p> <span class=platform>macOS only</span>
-      <div class=btns> <button type=button class=btn
-          onclick=document.getElementById( setup-notice ).showModal()>Download
-          IronKey Blox</button> <a class=btn alt
-          href=https://github.com/Summy-org/Iron-Key>Follow progress on
-          GitHub</a> </div>
-    </section>
-    <dialog class=confirm id=setup-notice>
-      <div class=inner>
-        <h3>Before you download</h3>
-        <p>IronKey Blox isn t notarized by Apple yet, so macOS blocks it from
-          opening by default (the quarantine flag). Here s how to clear that,
-          after you download:</p>
-        <ol class=steps>
-          <li>Open <strong>Terminal</strong> (Spotlight search &rarr; type
-            Terminal &rarr; Enter).</li>
-          <li>In Finder, find the file you downloaded. <strong>Right-click it,
-              then hold the Option key</strong> — the menu option will change to
-            <strong> Copy as Pathname. </strong> Click that.</li>
-          <li>In Terminal, type the following, but don t press Enter yet:
-            <code>xattr -d com.apple.quarantine </code> <span class=hint>(with a
-              space at the end)</span> </li>
-          <li><strong>Paste</strong> the path you copied right after it, so it
-            reads something like: <code>xattr -d com.apple.quarantine
-              /Users/yourname/Downloads/IronKey Blox.app </code> </li>
-          <li>Press <strong>Enter</strong>. The app should now open normally.
-          </li>
-          <li>As the final step before it works, enter the following command in
-            Terminal: <code>//Applications/Lightspeed\
-              Agent.app/Contents/MacOS/Lightspeed\ Agent -h</code></li>
-        </ol>
-        <div class=dialog-btns> <button type=button class=btn alt
-            onclick=document.getElementById( setup-notice
-            ).close()>Cancel</button> <a class=btn
-            href=downloads/IronKey-Roblox-Launcher.zip download
-            onclick=document.getElementById( setup-notice ).close()>Continue to
-            download</a> </div>
-      </div>
-    </dialog>
-    <section class=band alt>
-      <h2>What to expect</h2>
-      <p class=sect>Blox is free and open source, in line with every other Iron
-        Key Syndicate tool. A setup tutorial now released — press download, or
-        watch the GitHub repo for updates.</p>
-    </section>
-  </main>
-  <footer>
-    <div class=cols>
-      <div>
-        <h4>Products</h4><a href=blox.html>IronKey Blox</a><a
-          href=vm.html>IronKey VM</a><a href=zero.html>IronKey Zero</a>
-      </div>
-      <div>
-        <h4>About</h4><a href=index.html#about>Why Iron Key Syndicate</a><a
-          href=changelog.html>Changelog</a>
-      </div>
-      <div>
-        <h4>Resources</h4><a
-          href=https://github.com/Summy-org/Iron-Key>GitHub</a><a
-          href=https://github.com/Summy-org/Iron-Key/issues>Issues</a><a
-          href=https://discord.gg/Qe9RcwY4C>Discord</a>
-      </div>
-      <div>
-        <h4>Legal</h4>
-        <p>Not affiliated with Roblox Corporation, Mojang, Microsoft, or any
-          other software maker. All trademarks belong to their owners.</p>
+<main id="top">
+  <section class="hero">
+    <a class="back" href="index.html">&larr; Back to Iron Key Syndicate</a><br>
+    <img class="mark-lg" src="blox-icon.png" alt="">
+    <span class="eyebrow">Early build</span>
+    <h1>IronKey Blox</h1>
+    <p class="lede">An alternative way to play Roblox on devices where Roblox itself is blocked.</p>
+    <span class="platform">macOS only</span>
+    <div class="btns">
+      <button type="button" class="btn" onclick="document.getElementById('setup-notice').showModal()">Download IronKey Blox</button>
+      <a class="btn alt" href="https://github.com/Summy-org/Iron-Key">Follow progress on GitHub</a>
+    </div>
+  </section>
+
+  <dialog class="confirm" id="setup-notice">
+    <div class="inner">
+      <h3>Before you download</h3>
+      <p>IronKey Blox isn't notarized by Apple yet, so macOS blocks it from opening by default (the "quarantine" flag). Here's how to clear that, after you download:</p>
+      <ol class="steps">
+        <li>Open <strong>Terminal</strong> (Spotlight search &rarr; type "Terminal" &rarr; Enter).</li>
+        <li>In Finder, find the file you downloaded. <strong>Right-click it, then hold the Option key</strong> — the menu option will change to <strong>"Copy as Pathname."</strong> Click that.</li>
+        <li>In Terminal, type the following, but don't press Enter yet:
+          <code>xattr -d com.apple.quarantine </code>
+          <span class="hint">(with a space at the end)</span>
+        </li>
+        <li><strong>Paste</strong> the path you copied right after it, so it reads something like:
+          <code>xattr -d com.apple.quarantine "/Users/yourname/Downloads/IronKey Blox.app"</code>
+        </li>
+        <li>Press <strong>Enter</strong>. The app should now open normally.</li>
+      </ol>
+      <div class="dialog-btns">
+        <button type="button" class="btn alt" onclick="document.getElementById('setup-notice').close()">Cancel</button>
+        <a class="btn" href="downloads/IronKey-Roblox-Launcher.zip" download onclick="document.getElementById('setup-notice').close()">Continue to download</a>
       </div>
     </div>
-    <p class=fine>Iron Key Syndicate</p>
-  </footer>
-</body>
+  </dialog>
 
+  <section class="band alt">
+    <h2>What to expect</h2>
+    <p class="sect">Blox is free and open source, in line with every other Iron Key Syndicate tool. A setup tutorial is now out — check back the download, or watch the GitHub repo for updates.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div><h4>Products</h4><a href="blox.html">IronKey Blox</a><a href="vm.html">IronKey VM</a><a href="zero.html">IronKey Zero</a></div>
+    <div><h4>About</h4><a href="index.html#about">Why Iron Key Syndicate</a><a href="changelog.html">Changelog</a></div>
+    <div><h4>Resources</h4><a href="https://github.com/Summy-org/Iron-Key">GitHub</a><a href="https://github.com/Summy-org/Iron-Key/issues">Issues</a><a href="https://discord.gg/Qe9RcwY4C">Discord</a></div>
+    <div><h4>Legal</h4><p>Not affiliated with Roblox Corporation, Mojang, Microsoft, or any other software maker. All trademarks belong to their owners.</p></div>
+  </div>
+  <p class="fine">Iron Key Syndicate</p>
+</footer>
+</body>
 </html>
