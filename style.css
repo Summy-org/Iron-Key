@@ -88,7 +88,7 @@ dialog.confirm p{margin:0 0 16px;color:var(--mid);font-size:.96rem}
 dialog.confirm .dialog-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px}
 dialog.confirm .steps{margin:0 0 4px;padding-left:22px;display:flex;flex-direction:column;gap:14px;color:var(--mid);font-size:.95rem}
 dialog.confirm .steps li strong{color:var(--ink)}
-dialog.confirm .steps code{display:block;margin-top:8px;padding:10px 12px;background:var(--chip);border:1px solid var(--line);border-radius:8px;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);overflow-x:auto;white-space:pre}
+dialog.confirm .steps code{display:block;margin-top:8px;padding:10px 12px;background:var(--chip);border:1px solid var(--line);border-radius:8px;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere}
 dialog.confirm .steps .hint{display:block;margin-top:4px;font-size:.85rem;color:var(--mid)}
 
 .credits{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
