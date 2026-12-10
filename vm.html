@@ -43,7 +43,19 @@
   <dialog class="confirm" id="setup-notice">
     <div class="inner">
       <h3>Before you download</h3>
-      <p>This build won't run right out of the box — some manual setup is required first, and a full step-by-step tutorial is coming soon. Only continue if you're comfortable figuring out the setup yourself in the meantime.</p>
+      <p>IronKey VM isn't notarized by Apple yet, so macOS blocks it from opening by default (the "quarantine" flag). Here's how to clear that, after you download:</p>
+      <ol class="steps">
+        <li>Open <strong>Terminal</strong> (Spotlight search &rarr; type "Terminal" &rarr; Enter).</li>
+        <li>In Finder, find the file you downloaded. <strong>Right-click it, then hold the Option key</strong> — the menu option will change to <strong>"Copy as Pathname."</strong> Click that.</li>
+        <li>In Terminal, type the following, but don't press Enter yet:
+          <code>xattr -d com.apple.quarantine </code>
+          <span class="hint">(with a space at the end)</span>
+        </li>
+        <li><strong>Paste</strong> the path you copied right after it, so it reads something like:
+          <code>xattr -d com.apple.quarantine "/Users/yourname/Downloads/IronKey VM.app"</code>
+        </li>
+        <li>Press <strong>Enter</strong>. The app should now open normally.</li>
+      </ol>
       <div class="dialog-btns">
         <button type="button" class="btn alt" onclick="document.getElementById('setup-notice').close()">Cancel</button>
         <a class="btn" href="downloads/IronKeyVM-1.2.0.zip" download onclick="document.getElementById('setup-notice').close()">Continue to download</a>

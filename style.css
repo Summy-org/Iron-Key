@@ -80,12 +80,16 @@ article p{margin:0;color:var(--mid)}
 .notice strong{color:var(--ink)}
 .platform{display:inline-block;margin-bottom:10px;font-size:.85rem;font-weight:600;color:var(--mid)}
 
-dialog.confirm{max-width:440px;width:90%;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink)}
+dialog.confirm{max-width:520px;width:90%;max-height:85vh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);overflow:hidden}
 dialog.confirm::backdrop{background:rgba(10,10,10,.5)}
-dialog.confirm .inner{padding:26px}
+dialog.confirm .inner{padding:26px;max-height:85vh;overflow-y:auto}
 dialog.confirm h3{margin:0 0 12px;font:400 1.1rem/1.5 Michroma,sans-serif;padding-bottom:.08em}
-dialog.confirm p{margin:0 0 22px;color:var(--mid);font-size:.96rem}
-dialog.confirm .dialog-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+dialog.confirm p{margin:0 0 16px;color:var(--mid);font-size:.96rem}
+dialog.confirm .dialog-btns{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:22px}
+dialog.confirm .steps{margin:0 0 4px;padding-left:22px;display:flex;flex-direction:column;gap:14px;color:var(--mid);font-size:.95rem}
+dialog.confirm .steps li strong{color:var(--ink)}
+dialog.confirm .steps code{display:block;margin-top:8px;padding:10px 12px;background:var(--chip);border:1px solid var(--line);border-radius:8px;font:.85rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--ink);overflow-x:auto;white-space:pre}
+dialog.confirm .steps .hint{display:block;margin-top:4px;font-size:.85rem;color:var(--mid)}
 
 .credits{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
 .credit{padding:22px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
