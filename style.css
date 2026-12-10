@@ -13,7 +13,11 @@
   --badge:#d6d7d8;--steel:#8c8d8f;--blue:#8ab4ff;--chip:#26282b;--on-blue:#13151a;
 }
 *,*::before,*::after{box-sizing:inherit}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
+html{scroll-behavior:smooth;scroll-padding-top:76px;scrollbar-width:thin;scrollbar-color:var(--steel) transparent}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--steel);border-radius:999px;border:2px solid var(--bg);background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:var(--mid)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 "IBM Plex Sans",system-ui,sans-serif}
 a{color:inherit}
 img{max-width:100%}
@@ -24,8 +28,10 @@ img{max-width:100%}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 .78rem/1 Michroma,sans-serif;letter-spacing:.12em}
 .brand img{width:30px;height:30px;border-radius:9px;display:block;border:1px solid var(--line)}
 nav{display:flex;gap:24px;font-weight:500;font-size:.95rem}
-nav a{text-decoration:none;color:var(--mid)}
+nav a{position:relative;text-decoration:none;color:var(--mid);padding-bottom:2px}
+nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--blue);transition:right .2s ease}
 nav a:hover{color:var(--ink)}
+nav a:hover::after{right:0}
 
 .hero{position:relative;padding:96px 24px 76px;text-align:center;border-bottom:1px solid var(--line);
   background-image:radial-gradient(closest-side at 50% -40%, color-mix(in srgb, var(--blue) 14%, transparent), transparent 70%);
@@ -59,7 +65,7 @@ h2{font:400 clamp(1.25rem,2.6vw,1.9rem)/1.45 Michroma,sans-serif;margin:0 auto 1
 .sect{max-width:56ch;margin:0 auto 44px;font-size:1.1rem;color:var(--mid)}
 
 .products{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
-.product{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.product{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;text-decoration:none;color:var(--ink);display:flex;flex-direction:column;gap:10px;box-shadow:0 2px 10px color-mix(in srgb, var(--ink) 4%, transparent);transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
 .product:hover{border-color:var(--blue);transform:translateY(-3px);box-shadow:0 14px 30px color-mix(in srgb, var(--ink) 10%, transparent)}
 .product .mark{width:42px;height:42px;object-fit:contain;border-radius:11px;border:1px solid var(--line)}
 .product h3{margin:4px 0 0;font-size:1.2rem}
@@ -81,7 +87,7 @@ article p{margin:0;color:var(--mid)}
 .platform{display:inline-block;margin-bottom:10px;font-size:.85rem;font-weight:600;color:var(--mid)}
 
 dialog.confirm{max-width:520px;width:90%;max-height:85vh;padding:0;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);overflow:hidden}
-dialog.confirm::backdrop{background:rgba(10,10,10,.5)}
+dialog.confirm::backdrop{background:rgba(10,10,10,.5);backdrop-filter:blur(3px)}
 dialog.confirm .inner{padding:26px;max-height:85vh;overflow-y:auto}
 dialog.confirm h3{margin:0 0 12px;font:400 1.1rem/1.5 Michroma,sans-serif;padding-bottom:.08em}
 dialog.confirm p{margin:0 0 16px;color:var(--mid);font-size:.96rem}
@@ -92,7 +98,8 @@ dialog.confirm .steps code{display:block;margin-top:8px;padding:10px 12px;backgr
 dialog.confirm .steps .hint{display:block;margin-top:4px;font-size:.85rem;color:var(--mid)}
 
 .credits{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
-.credit{padding:22px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+.credit{padding:22px 16px;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 2px 10px color-mix(in srgb, var(--ink) 4%, transparent);transition:transform .15s ease,box-shadow .15s ease}
+.credit:hover{transform:translateY(-3px);box-shadow:0 12px 26px color-mix(in srgb, var(--ink) 9%, transparent)}
 .credit .avatar{width:56px;height:56px;margin:0 auto 12px;border-radius:50%;object-fit:cover;display:block;border:1px solid var(--line)}
 .credit .name{font-weight:600}
 .credit .role{color:var(--mid);font-size:.88rem;margin-top:2px}
