@@ -133,6 +133,14 @@ footer{padding:52px 24px 40px}
 .fine{max-width:980px;margin:32px auto 0;color:var(--mid);font-size:.88rem}
 
 .subpage .hero{padding-bottom:56px}
+.legal{max-width:720px;margin:0 auto;text-align:left}
+.legal h2{font:700 1.05rem/1.4 "Space Grotesk",sans-serif;margin:32px 0 10px;max-width:none;letter-spacing:-.005em}
+.legal h2::after{display:none}
+.legal h2:first-child{margin-top:0}
+.legal p{margin:0 0 4px;color:var(--mid);font-size:.96rem;line-height:1.7}
+.legal a{color:var(--blue);text-decoration:underline}
+.legal-footnote{margin-top:32px!important;padding-top:20px;border-top:1px solid var(--line);font-size:.85rem!important;font-style:italic}
+
 .changelog{max-width:720px;margin:0 auto;text-align:left;display:flex;flex-direction:column;gap:28px}
 .entry{border-left:3px solid var(--blue);padding-left:20px}
 .entry .date{font-weight:600;color:var(--mid);font-size:.82rem;text-transform:uppercase;letter-spacing:.06em}
