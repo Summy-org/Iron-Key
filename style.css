@@ -86,6 +86,31 @@ h2::after{content:"";position:absolute;left:50%;bottom:-12px;transform:translate
 .product:hover{border-color:var(--blue);transform:translateY(-3px) rotate(-0.4deg);box-shadow:0 14px 30px color-mix(in srgb, var(--ink) 10%, transparent)}
 .product .mark{width:42px;height:42px;object-fit:contain;border-radius:11px;border:1px solid var(--line);box-shadow:0 0 0 6px color-mix(in srgb, var(--blue) 8%, transparent);transition:box-shadow .15s ease}
 .product:hover .mark{box-shadow:0 0 0 6px color-mix(in srgb, var(--blue) 16%, transparent)}
+.product.placeholder{opacity:.55;border-style:dashed;cursor:default;box-shadow:none}
+.product.placeholder:hover{transform:none;border-color:var(--line);box-shadow:none}
+.product.placeholder:hover .mark{box-shadow:none}
+.product .mark.placeholder-mark{display:block;width:42px;height:42px;border-radius:11px;border:1px dashed var(--line);background:var(--chip)}
+
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.products .product,.credits .credit,.grid3 article{animation:rise .55s cubic-bezier(.2,.7,.3,1) both}
+.products .product:nth-child(1){animation-delay:.03s}
+.products .product:nth-child(2){animation-delay:.09s}
+.products .product:nth-child(3){animation-delay:.15s}
+.products .product:nth-child(4){animation-delay:.21s}
+.products .product:nth-child(5){animation-delay:.27s}
+.products .product:nth-child(6){animation-delay:.33s}
+.credits .credit:nth-child(1){animation-delay:.05s}
+.credits .credit:nth-child(2){animation-delay:.14s}
+.credits .credit:nth-child(3){animation-delay:.23s}
+.grid3 article:nth-child(1){animation-delay:.03s}
+.grid3 article:nth-child(2){animation-delay:.08s}
+.grid3 article:nth-child(3){animation-delay:.13s}
+.grid3 article:nth-child(4){animation-delay:.18s}
+.grid3 article:nth-child(5){animation-delay:.23s}
+.grid3 article:nth-child(6){animation-delay:.28s}
+@media (prefers-reduced-motion:reduce){
+  .products .product,.credits .credit,.grid3 article{animation:none}
+}
 .product h3{margin:4px 0 0;font-size:1.2rem}
 .product p{margin:0;color:var(--mid);flex-grow:1}
 .chip{align-self:flex-start;padding:5px 12px;border-radius:999px;background:var(--chip);color:var(--mid);font-size:.82rem;font-weight:600}
