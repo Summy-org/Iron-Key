@@ -1,6 +1,6 @@
 # Iron Key Syndicate
 
-Iron Key Syndicate builds free, open-source alternatives to popular software, made to work on devices where the original is blocked or restricted.
+Iron Key Syndicate builds free alternatives to popular software, made to work on devices where the original is blocked or restricted.
 
 Site: https://summy-org.github.io/Iron-Key/
 
@@ -9,7 +9,7 @@ Site: https://summy-org.github.io/Iron-Key/
 Some devices — school laptops, work machines, locked-down tablets — block specific apps or sites. We build alternative software that does the same job, made to run where the original can't.
 
 - **Free.** No account, no subscription, no hidden cost.
-- **Open source.** Every line of code is on GitHub — read it, fork it, or send a patch.
+- **Direct downloads.** Every release comes straight from us, no third-party stores or installers.
 - **Built for restricted devices.** Each tool is designed around the limits of the device it runs on.
 
 ## Products
@@ -21,7 +21,7 @@ Some devices — school laptops, work machines, locked-down tablets — block sp
 | **IronKey Zero** | Available | A custom Minecraft launcher. Self-contained, no setup required. |
 | **Media-Key** | Available | A custom media player for organizing and watching your own video files. Self-contained, no setup required. Built by Freedom Guy. |
 
-Visit the site for current status, and watch this repo or its Issues tab for updates. More tools for other blocked software are planned.
+Visit the site for current status, and check the changelog or our Discord for updates. More tools for other blocked software are planned.
 
 ## Use responsibly
 
@@ -31,10 +31,8 @@ Use these tools in line with the rules that apply to your device (school, employ
 
 Join the Discord: https://discord.gg/Qe9RcwY4C — it's where most setup help and announcements happen.
 
-## Contributing
+## Legal
 
-Issues and pull requests are welcome.
-
-## Trademarks
+Full Terms of Service: see `terms.html`, also linked in the footer of every page on the site.
 
 Iron Key Syndicate is not affiliated with Roblox Corporation, Mojang, Microsoft, or any other software maker. All trademarks belong to their owners.
