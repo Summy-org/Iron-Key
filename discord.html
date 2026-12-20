@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Join our Discord — Iron Key Syndicate</title>
 <meta name="description" content="Scan the QR code or copy the link to join the Iron Key Syndicate Discord.">
+<meta property="og:title" content="Join our Discord — Iron Key Syndicate">
+<meta property="og:description" content="Scan the QR code or copy the link to join the Iron Key Syndicate Discord.">
+<meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
@@ -27,16 +30,16 @@
     <h1>Join our Discord</h1>
     <p class="lede">Scan the code with your phone, or copy the link below.</p>
 
-    <div class="qr-card">
-      <img src="discord-qr.png" alt="QR code for the Iron Key Syndicate Discord invite">
-    </div>
+    <div class="discord-widget">
+      <div class="qr-card">
+        <img src="discord-qr.png" alt="QR code for the Iron Key Syndicate Discord invite">
+      </div>
 
-    <div class="copy-row">
-      <input id="discord-link" type="text" readonly value="https://discord.gg/Qe9RcwY4C" onclick="this.select()">
-      <button type="button" class="btn" id="copy-btn">Copy</button>
-    </div>
+      <div class="copy-pill">
+        <input id="discord-link" type="text" readonly value="https://discord.gg/Qe9RcwY4C" onclick="this.select()">
+        <button type="button" class="btn" id="copy-btn">Copy</button>
+      </div>
 
-    <div class="btns">
       <a class="btn alt arrow" href="https://discord.gg/Qe9RcwY4C" target="_blank" rel="noopener">Open Discord</a>
     </div>
   </section>
@@ -51,7 +54,7 @@
   </div>
   <p class="fine">Iron Key Syndicate. Use these tools in line with the rules that apply to your device.</p>
 </footer>
-<script data-goatcounter="https://ironkeysyndicate.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://ironkey.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script src="tos.js" defer></script>
 <script>
   document.getElementById('copy-btn').addEventListener('click', function(){
