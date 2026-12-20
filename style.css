@@ -158,6 +158,11 @@ footer{padding:52px 24px 40px}
 .fine{max-width:980px;margin:32px auto 0;color:var(--mid);font-size:.88rem}
 
 .subpage .hero{padding-bottom:56px}
+.qr-card{display:inline-block;margin:8px auto 24px;padding:20px;background:#ffffff;border-radius:18px;border:1px solid var(--line);box-shadow:0 8px 24px color-mix(in srgb, var(--ink) 8%, transparent)}
+.qr-card img{display:block;width:200px;height:200px}
+.copy-row{max-width:420px;margin:0 auto 28px;display:flex;gap:8px}
+.copy-row input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:.92rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.copy-row .btn{padding:12px 18px;white-space:nowrap}
 .legal{max-width:720px;margin:0 auto;text-align:left}
 .legal h2{font:700 1.05rem/1.4 "Space Grotesk",sans-serif;margin:32px 0 10px;max-width:none;letter-spacing:-.005em}
 .legal h2::after{display:none}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Join our Discord — Iron Key Syndicate</title>
+<meta name="description" content="Scan the QR code or copy the link to join the Iron Key Syndicate Discord.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="subpage">
+<header class="bar">
+  <a class="brand" href="index.html#top"><img src="icon.png" alt="Iron Key Syndicate"><span>IRON KEY SYNDICATE</span></a>
+  <nav aria-label="Main">
+    <a href="index.html#products">Products</a>
+    <a href="index.html#about">About</a>
+    <a href="changelog.html">Changelog</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <a class="back" href="index.html">&larr; Back to Iron Key Syndicate</a><br>
+    <span class="eyebrow">Community</span>
+    <h1>Join our Discord</h1>
+    <p class="lede">Scan the code with your phone, or copy the link below.</p>
+
+    <div class="qr-card">
+      <img src="discord-qr.png" alt="QR code for the Iron Key Syndicate Discord invite">
+    </div>
+
+    <div class="copy-row">
+      <input id="discord-link" type="text" readonly value="https://discord.gg/Qe9RcwY4C" onclick="this.select()">
+      <button type="button" class="btn" id="copy-btn">Copy</button>
+    </div>
+
+    <div class="btns">
+      <a class="btn alt arrow" href="https://discord.gg/Qe9RcwY4C" target="_blank" rel="noopener">Open Discord</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="cols">
+    <div><h4>Products</h4><a href="blox.html">IronKey Blox</a><a href="vm.html">IronKey VM</a><a href="zero.html">IronKey Zero</a><a href="media-key.html">Media-Key</a></div>
+    <div><h4>About</h4><a href="index.html#about">Why Iron Key Syndicate</a><a href="index.html#community">Credits</a><a href="changelog.html">Changelog</a></div>
+    <div><h4>Community</h4><a href="discord.html">Discord</a></div>
+    <div><h4>Legal</h4><a href="terms.html">Terms of Service</a><p>Not affiliated with Roblox Corporation, Mojang, Microsoft, or any other software maker. All trademarks belong to their owners.</p></div>
+  </div>
+  <p class="fine">Iron Key Syndicate. Use these tools in line with the rules that apply to your device.</p>
+</footer>
+<script data-goatcounter="https://ironkeysyndicate.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="tos.js" defer></script>
+<script>
+  document.getElementById('copy-btn').addEventListener('click', function(){
+    var input = document.getElementById('discord-link');
+    input.select();
+    navigator.clipboard.writeText(input.value).then(function(){
+      var btn = document.getElementById('copy-btn');
+      var original = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(function(){ btn.textContent = original; }, 1500);
+    }).catch(function(){
+      document.execCommand('copy');
+    });
+  });
+</script>
+</body>
+</html>
