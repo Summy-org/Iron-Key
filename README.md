@@ -34,7 +34,7 @@ Join the Discord: https://discord.gg/Qe9RcwY4C — it's where most setup help an
 
 ## Game library
 
-The catalog is adapted from [Freedom-guy's Iron Key Games collection](https://github.com/Freedom-guy/Iron-Key-Games). Games can be played in an isolated player on the Iron Key detail page or downloaded as HTML. The player loads the original HTML from Freedom-guy's repository on demand. Some games require an internet connection for assets or features that the isolated player may not support. Game creators retain their respective rights.
+The catalog is adapted from [Freedom-guy's Iron Key Games collection](https://github.com/Freedom-guy/Iron-Key-Games). Games open in a dedicated Iron Key player tab with a fullscreen control. HTML downloads remain on the detail page. The player loads the original HTML from Freedom-guy's repository on demand. Some games require an internet connection for assets or features that the isolated player may not support. Game creators retain their respective rights.
 
 The checked-in catalog was generated from upstream tree `eafe4436713b42b41842e3a94f2f8a037b0e4d72`. To refresh it with Node.js 18 or newer, run `node scripts/update-games.mjs` and review the resulting changes. This requires access to the GitHub API.
 

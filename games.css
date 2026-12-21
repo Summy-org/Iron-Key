@@ -31,8 +31,18 @@
 
 .games-hero .btns{margin-top:20px}
 
-.game-player-area{max-width:1100px;margin:28px auto;text-align:left}
-#game-player{display:block;width:100%;height:clamp(420px,72vh,900px);border:1px solid var(--line);border-radius:14px;background:#111}
-#play-status,#play-error,#download-status{color:var(--mid);font-size:.9rem}
-#play-error:empty,#download-status:empty{display:none}
-@media(max-width:600px){#game-player{height:65vh;min-height:360px}}
+
+.player-page{margin:0;overflow:hidden;background:#111}
+.player-shell{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#111;color:#fff}
+.player-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px;background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
+.player-bar a{color:var(--mid);font-size:.88rem;text-decoration:none;white-space:nowrap}
+.player-bar a:hover{color:var(--blue)}
+#player-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.player-button{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink);font:600 .88rem/1.3 system-ui,sans-serif;cursor:pointer}
+.player-button:disabled{opacity:.55;cursor:default}
+.player-stage{position:relative;display:flex;flex:1;min-height:0}
+#game-player{display:block;width:100%;height:100%;border:0;background:#111}
+.player-message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;text-align:center;padding:20px}
+.player-notice{font-size:.8rem;color:var(--mid)}
+.player-notice:empty{display:none}
+.player-shell:fullscreen{width:100%;height:100%;background:#111}
