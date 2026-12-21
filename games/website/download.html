@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iron Key Games: downloading…</title>
+<link rel="icon" href="assets/favicon.png">
+<style>
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#0e0e0e; color:#f0f0f0;
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif; text-align:center; padding:20px; box-sizing:border-box; }
+  .box { max-width:420px; }
+  h1 { font-size:22px; margin:0 0 8px; }
+  p { color:#9a9a9a; line-height:1.5; }
+  .logo { width:72px; height:72px; border-radius:16px; margin-bottom:12px; }
+  a.btn { display:inline-block; margin-top:12px; padding:12px 20px; border-radius:10px; background:#e6e6e6;
+    color:#111; text-decoration:none; font-weight:600; }
+  a.small { color:#9a9a9a; font-size:14px; }
+</style>
+</head>
+<body>
+<div class="box">
+  <img class="logo" src="assets/iks-logo.png" alt="IKS">
+  <h1 id="title">Starting your download…</h1>
+  <p id="msg">If it doesn't start in a few seconds, press the button.</p>
+  <a class="btn" id="again" href="#" hidden>Download</a>
+  <p><a class="small" href="./">Browse all Iron Key Games</a></p>
+</div>
+<script>
+// Saves one game file from this same site. Only plain .html paths inside the site are allowed.
+const file = new URLSearchParams(location.search).get("file") || "";
+const safe = /^[^\/\\][^\\]*\.html$/i.test(file) && !file.split("/").includes("..") && !/^[a-z]+:/i.test(file);
+if (!safe) {
+  document.getElementById("title").textContent = "That download link isn't valid.";
+  document.getElementById("msg").textContent = "Go back to Discord and press Download again.";
+} else {
+  const name = file.split("/").pop();
+  const href = file.split("/").map(encodeURIComponent).join("/");
+  document.title = "Downloading " + name;
+  const link = document.getElementById("again");
+  link.href = href;
+  link.download = name;
+  link.hidden = false;
+  link.textContent = "Download " + name;
+  link.click();
+}
+</script>
+</body>
+</html>
