@@ -54,6 +54,7 @@
     description.textContent = "Play in a dedicated tab or download the original HTML file.";
     const playerUrl = new URL("play.html", location.href);
     playerUrl.searchParams.set("game", game.file);
+    playerUrl.searchParams.set("closeOnBack", "1");
     for (const key of ["q", "category"]) {
       if (page.searchParams.has(key)) playerUrl.searchParams.set(key, page.searchParams.get(key));
     }

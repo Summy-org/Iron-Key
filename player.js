@@ -3,6 +3,8 @@
   const byId = id => document.getElementById(id);
   const page = new URL(location.href);
   const file = page.searchParams.get("game");
+  const backLink = byId("player-back");
+  const closeOnBack = page.searchParams.get("closeOnBack") === "1";
   const shell = byId("player-shell");
   let frame = byId("game-player");
   const message = byId("player-message");
@@ -12,6 +14,33 @@
   const fullscreen = byId("fullscreen-button");
   const notice = byId("fullscreen-notice");
   let timer;
+  let closing = false;
+
+  function closePlayer() {
+    if (closing) return;
+    closing = true;
+    try { window.close(); } catch (_) {}
+    // Browsers may refuse to close tabs that were opened manually.
+    setTimeout(() => {
+      if (!window.closed) location.replace(backLink.href);
+    }, 200);
+  }
+
+  if (closeOnBack) {
+    backLink.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      closePlayer();
+    });
+    try {
+      if (!history.state?.ironKeyPlayer) history.pushState({ ironKeyPlayer: true }, "", location.href);
+      window.addEventListener("popstate", event => {
+        if (!event.state?.ironKeyPlayer) closePlayer();
+      });
+    } catch (_) {
+      // The Back link still works if history access is unavailable.
+    }
+  }
 
   fullscreen.disabled = !document.fullscreenEnabled;
   if (fullscreen.disabled) fullscreen.title = "Fullscreen is unavailable in this browser";

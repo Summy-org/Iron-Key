@@ -111,10 +111,17 @@ test("games open in a dedicated fullscreen-capable player tab", () => {
   assert.match(player, /<iframe id="game-player"[^>]*sandbox="allow-scripts allow-same-origin allow-pointer-lock"/);
   assert.doesNotMatch(player, /goatcounter|gc\.zgo\.at/i);
   assert.match(player, /id="fullscreen-button"/);
-  assert.match(player, /src="player\.js\?v=2"/);
+  assert.match(player, /src="player\.js\?v=4"/);
   assert.match(read("player.js"), /requestFullscreen\(\)/);
   assert.match(read("player.js"), /frame\.src =/);
   assert.doesNotMatch(read("player.js"), /\bfetch\(/);
   assert.match(player, /id="player-reload"/);
   assert.doesNotMatch(read("games.js"), /button\.textContent = "Download game"/);
+});
+
+test("game tabs can return without accumulating tabs", () => {
+  assert.match(read("games.js"), /searchParams\.set\("closeOnBack", "1"\)/);
+  assert.match(read("player.js"), /window\.close\(\)/);
+  assert.match(read("player.js"), /addEventListener\("popstate"/);
+  assert.match(read("player.js"), /location\.replace\(backLink\.href\)/);
 });
