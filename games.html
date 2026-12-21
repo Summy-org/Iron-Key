@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Iron Key Games | Iron Key Syndicate</title>
+<meta name="description" content="Browse and play the Iron Key Games collection.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>
+html,body{height:100%;overflow:hidden}
+body{display:flex;flex-direction:column}
+.bar{flex:0 0 auto}
+.games-frame{display:block;width:100%;height:calc(100dvh - 61px);min-height:420px;border:0;background:#0e0e0e;flex:1 1 auto}
+@media(max-width:600px){.bar{padding:12px 16px;gap:10px}nav{gap:14px;font-size:.86rem}.games-frame{height:calc(100dvh - 105px)}}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="index.html"><img src="icon.png" alt="Iron Key Syndicate"><span>IRON KEY SYNDICATE</span></a>
+  <nav aria-label="Main">
+    <a href="index.html#products">Products</a>
+    <a href="games.html" aria-current="page">Games</a>
+    <a href="index.html#about">About</a>
+    <a href="changelog.html">Changelog</a>
+    <a href="discord.html">Discord</a>
+  </nav>
+</header>
+<iframe class="games-frame" src="https://freedom-guy.github.io/Iron-Key-Games/" title="Iron Key Games" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<script src="tos.js" defer></script>
+</body>
+</html>
