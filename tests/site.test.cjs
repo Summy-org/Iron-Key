@@ -111,6 +111,7 @@ test("games open in a dedicated fullscreen-capable player tab", () => {
   assert.match(player, /<iframe id="game-player"[^>]*sandbox="allow-scripts allow-same-origin allow-pointer-lock"/);
   assert.doesNotMatch(player, /goatcounter|gc\.zgo\.at/i);
   assert.match(player, /id="fullscreen-button"/);
+  assert.match(player, /src="player\.js\?v=2"/);
   assert.match(read("player.js"), /requestFullscreen\(\)/);
   assert.match(read("player.js"), /frame\.src =/);
   assert.doesNotMatch(read("player.js"), /\bfetch\(/);
