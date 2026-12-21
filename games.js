@@ -52,12 +52,55 @@
     document.title = game.title + " | Iron Key Games";
     title.textContent = game.title;
     byId("detail-category").textContent = game.category;
-    description.textContent = "Open the original game in your browser.";
-    play.href = sourceUrl(game.file);
+    description.textContent = "Play here or download the original HTML file.";
     play.hidden = false;
+    play.addEventListener("click", () => playGame(game.file, game.title, play));
     const download = byId("download-game");
     download.hidden = false;
     download.addEventListener("click", () => downloadGame(game.file, download));
+  }
+
+  async function playGame(file, title, button) {
+    const area = byId("game-player-area");
+    const frame = byId("game-player");
+    const status = byId("play-status");
+    const error = byId("play-error");
+    const original = byId("play-original");
+    button.disabled = true;
+    button.textContent = "Loading game…";
+    area.hidden = true;
+    frame.removeAttribute("srcdoc");
+    original.hidden = true;
+    error.textContent = "";
+    status.textContent = "Loading game…";
+    try {
+      const response = await fetch(rawUrl(file));
+      if (!response.ok) throw new Error("Game unavailable");
+      const html = await response.text();
+      const doc = new DOMParser().parseFromString(html, "text/html");
+      let base = doc.querySelector("base[href]");
+      if (!base) {
+        base = doc.createElement("base");
+        doc.head.prepend(base);
+      }
+      let resolved;
+      try { resolved = new URL(base.getAttribute("href") || sourceUrl(file), sourceUrl(file)); }
+      catch (_) { resolved = new URL(sourceUrl(file)); }
+      base.href = /^https?:$/.test(resolved.protocol) ? resolved.href : sourceUrl(file);
+      frame.title = title + " game player";
+      area.hidden = false;
+      frame.srcdoc = "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
+      status.textContent = "Game loaded. Click inside the player to interact.";
+      button.textContent = "Restart game";
+    } catch (_) {
+      status.textContent = "";
+      error.textContent = "Could not load the game here. Try again or open the original.";
+      original.href = sourceUrl(file);
+      original.hidden = false;
+    } finally {
+      button.disabled = false;
+      if (button.textContent === "Loading game…") button.textContent = "Play game";
+    }
   }
 
   async function downloadGame(file, button, message = byId("download-status"), fallback = byId("download-fallback")) {
@@ -107,25 +150,7 @@
       tag.textContent = game.category;
       content.append(title, tag);
       link.append(image, content);
-      const card = document.createElement("article");
-      card.className = "game-card-wrap";
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "game-download";
-      button.textContent = "Download game";
-      button.setAttribute("aria-label", "Download " + game.title + " as HTML");
-      const message = document.createElement("span");
-      message.className = "game-download-status";
-      message.setAttribute("role", "status");
-      const fallback = document.createElement("a");
-      fallback.className = "game-download-fallback";
-      fallback.textContent = "Open HTML file directly";
-      fallback.target = "_blank";
-      fallback.rel = "noopener noreferrer";
-      fallback.hidden = true;
-      button.addEventListener("click", () => downloadGame(game.file, button, message, fallback));
-      card.append(link, button, message, fallback);
-      fragment.append(card);
+      fragment.append(link);
     }
     grid.replaceChildren(fragment);
     byId("more-games").hidden = matches.length <= limit;

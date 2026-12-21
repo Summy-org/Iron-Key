@@ -22,7 +22,7 @@ test("tracking is present on main pages and the games index only", () => {
 test("site links and fragments resolve within the repository", () => {
   for (const page of [...pages, "game.html"]) {
     const html = read(page);
-    assert.doesNotMatch(html, /<iframe\b/i, page);
+    if (page !== "game.html") assert.doesNotMatch(html, /<iframe\b/i, page);
     for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
       const href = match[1];
       if (/^(?:https?:|mailto:|\/\/)/i.test(href)) continue;
@@ -102,9 +102,12 @@ test("changelog includes the releases through v3 in order", () => {
   }
 });
 
-test("game downloads are available from the library and detail page", () => {
-  assert.match(read("game.html"), /Download game \(HTML\)/);
-  assert.match(read("games.html"), /Download game on any card/);
-  assert.match(read("games.js"), /button\.textContent = "Download game"/);
-  assert.match(read("games.js"), /downloadGame\(game\.file, button, message, fallback\)/);
+test("playback stays on Iron Key and downloads are on the detail page", () => {
+  const detail = read("game.html");
+  assert.match(detail, /Download game \(HTML\)/);
+  assert.match(detail, /<iframe id="game-player"[^>]*sandbox="allow-scripts allow-pointer-lock"/);
+  assert.doesNotMatch(detail, /allow-same-origin/);
+  assert.match(read("games.js"), /frame\.srcdoc =/);
+  assert.doesNotMatch(read("games.js"), /button\.textContent = "Download game"/);
+  assert.match(read("games.html"), /from its detail page/);
 });

@@ -39,9 +39,15 @@
     <h1 id="detail-title">Loading game…</h1>
     <p class="lede" id="detail-description" role="status">Checking the game library.</p>
     <div class="btns">
-      <a class="btn arrow" id="play-game" hidden>Open game</a>
+      <button class="btn arrow" id="play-game" type="button" hidden>Play game</button>
       <button class="btn alt" id="download-game" type="button" hidden>Download game (HTML)</button>
     </div>
+    <section class="game-player-area" id="game-player-area" hidden aria-label="Game player">
+      <p id="play-status" role="status" aria-live="polite"></p>
+      <iframe id="game-player" title="Game player" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen; autoplay; gamepad" allowfullscreen></iframe>
+    </section>
+    <p id="play-error" role="status" aria-live="polite"></p>
+    <a class="back" id="play-original" target="_blank" rel="noopener noreferrer" hidden>Open original game</a>
     <p id="download-status" role="status" aria-live="polite"></p>
     <a class="back" id="download-fallback" target="_blank" rel="noopener noreferrer" hidden>Open HTML file directly</a>
   </main>
