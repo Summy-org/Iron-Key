@@ -1,0 +1,54 @@
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const root = path.resolve(__dirname, "..");
+const pages = ["index.html","blox.html","vm.html","zero.html","media-key.html","discord.html","changelog.html","terms.html","games.html"];
+const read = name => fs.readFileSync(path.join(root, name), "utf8");
+const baseline = process.env.SITE_BASELINE
+  ? new Set(JSON.parse(fs.readFileSync(process.env.SITE_BASELINE, "utf8"))) : new Set();
+const exists = name => fs.existsSync(path.join(root, name)) || baseline.has(name);
+
+test("tracking is present on main pages and the games index only", () => {
+  for (const page of pages) {
+    const html = read(page);
+    assert.equal((html.match(/data-goatcounter="/g) || []).length, 1, page);
+    assert.match(html, /https:\/\/ironkey\.goatcounter\.com\/count/, page);
+  }
+  assert.doesNotMatch(read("game.html"), /goatcounter|gc\.zgo\.at/i);
+  assert.doesNotMatch(read("games.js"), /goatcounter|gc\.zgo\.at/i);
+});
+
+test("site links and fragments resolve within the repository", () => {
+  for (const page of [...pages, "game.html"]) {
+    const html = read(page);
+    assert.doesNotMatch(html, /<iframe\b/i, page);
+    for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      const href = match[1];
+      if (/^(?:https?:|mailto:|\/\/)/i.test(href)) continue;
+      const url = new URL(href, "https://example.test/Iron-Key/" + page);
+      assert.ok(url.pathname.startsWith("/Iron-Key/"), page + ": " + href);
+      const target = decodeURIComponent(url.pathname.slice("/Iron-Key/".length));
+      assert.ok(exists(target), page + ": missing " + target);
+      if (url.hash && target.endsWith(".html")) {
+        assert.ok(read(target).includes('id="' + decodeURIComponent(url.hash.slice(1)) + '"'), page + ": missing " + href);
+      }
+    }
+  }
+});
+
+test("catalog entries have unique safe paths and labels", () => {
+  const games = JSON.parse(read("games-data.json"));
+  assert.ok(games.length > 0);
+  assert.equal(new Set(games.map(g => g.file)).size, games.length);
+  for (const game of games) {
+    assert.match(game.file, /^IKS-[^/\\]+\.html$/i);
+    assert.ok(game.title && game.category);
+  }
+});
+
+test("games pages use the repository game icon and preserve attribution", () => {
+  for (const page of ["games.html", "game.html"]) assert.match(read(page), /src="games-icon\.svg"/);
+  assert.match(read("games.html"), /Freedom-guy/);
+  assert.match(read("games.html"), /id="dismiss-credit"/);
+});
