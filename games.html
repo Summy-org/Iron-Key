@@ -12,8 +12,9 @@
 html,body{height:100%;overflow:hidden}
 body{display:flex;flex-direction:column}
 .bar{flex:0 0 auto}
-.games-frame{display:block;width:100%;height:calc(100dvh - 61px);min-height:420px;border:0;background:#0e0e0e;flex:1 1 auto}
-@media(max-width:600px){.bar{padding:12px 16px;gap:10px}nav{gap:14px;font-size:.86rem}.games-frame{height:calc(100dvh - 105px)}}
+.games-embed{display:block;position:relative;flex:1 1 auto;min-height:420px;overflow:hidden;background:#0e0e0e}
+.games-frame{display:block;width:calc(100% + 20px);height:100%;min-height:420px;border:0;background:#0e0e0e}
+@media(max-width:600px){.bar{padding:12px 16px;gap:10px}nav{gap:14px;font-size:.86rem}.games-embed{min-height:360px}}
 </style>
 </head>
 <body>
@@ -27,7 +28,7 @@ body{display:flex;flex-direction:column}
     <a href="discord.html">Discord</a>
   </nav>
 </header>
-<iframe class="games-frame" src="https://freedom-guy.github.io/Iron-Key-Games/" title="Iron Key Games" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+<div class="games-embed"><iframe class="games-frame" src="https://freedom-guy.github.io/Iron-Key-Games/" title="Iron Key Games" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <script src="tos.js" defer></script>
 </body>
 </html>
