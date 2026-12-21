@@ -52,3 +52,18 @@ test("games pages use the repository game icon and preserve attribution", () => 
   assert.match(read("games.html"), /Freedom-guy/);
   assert.match(read("games.html"), /id="dismiss-credit"/);
 });
+
+test("Discord remains available on the main site and is absent from games", () => {
+  for (const page of pages.filter(page => page !== "games.html")) {
+    assert.match(read(page), /href="discord\.html"/, page);
+  }
+  for (const page of ["games.html", "game.html", "games.js"]) {
+    assert.doesNotMatch(read(page), /discord(?:\.html|\.gg|\.com)/i, page);
+  }
+});
+
+test("main pages use the HTTPS GoatCounter script", () => {
+  for (const page of pages) {
+    assert.match(read(page), /src="https:\/\/gc\.zgo\.at\/count\.js"/, page);
+  }
+});

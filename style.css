@@ -150,7 +150,7 @@ dialog.confirm .steps .hint{display:block;margin-top:4px;font-size:.85rem;color:
 .credit .role{color:var(--mid);font-size:.88rem;margin-top:2px}
 
 footer{padding:52px 24px 40px}
-.cols{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.cols{max-width:980px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
 .cols h4{margin:0 0 10px;font-size:.92rem}
 .cols a{display:block;margin-bottom:6px;color:var(--mid);text-decoration:none}
 .cols a:hover{color:var(--ink)}
