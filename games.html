@@ -12,7 +12,7 @@
 html,body{height:100%;overflow:hidden}
 body{display:flex;flex-direction:column}
 .bar{flex:0 0 auto}
-.games-embed{display:block;position:relative;flex:1 1 auto;min-height:420px;overflow:hidden;background:#0e0e0e}
+.games-credit{flex:0 0 auto;margin:0;padding:10px 20px;text-align:center;font-size:.82rem;color:#a5a5a5;background:#111;border-bottom:1px solid #252525}.games-credit a{color:#d5d5d5;text-decoration:underline;text-underline-offset:3px}.games-embed{display:block;position:relative;flex:1 1 auto;min-height:420px;overflow:hidden;background:#0e0e0e}
 .games-frame{display:block;width:calc(100% + 20px);height:100%;min-height:420px;border:0;background:#0e0e0e}
 @media(max-width:600px){.bar{padding:12px 16px;gap:10px}nav{gap:14px;font-size:.86rem}.games-embed{min-height:360px}}
 </style>
@@ -27,6 +27,7 @@ body{display:flex;flex-direction:column}
     <a href="discord.html">Discord</a>
   </nav>
 </header>
+<p class="games-credit">Huge thanks to <a href="https://github.com/Freedom-guy" target="_blank" rel="noopener noreferrer">Freedom-guy</a> for creating the Iron Key Games collection. This page features their work. <a href="https://github.com/Freedom-guy/Iron-Key-Games" target="_blank" rel="noopener noreferrer">View the original project on GitHub</a>.</p>
 <div class="games-embed"><iframe class="games-frame" src="https://freedom-guy.github.io/Iron-Key-Games/" title="Iron Key Games" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 <script src="tos.js" defer></script>
 </body>
