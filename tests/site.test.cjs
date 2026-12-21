@@ -82,3 +82,22 @@ test("shared pages advertise the site preview image", () => {
   }
   assert.ok(exists("og.jpg"));
 });
+
+test("game details offer an HTML download without adding tracking", () => {
+  assert.match(read("game.html"), /id="download-game"/);
+  assert.match(read("game.html"), /id="download-status"[^>]*role="status"/);
+  assert.match(read("games.js"), /raw\.githubusercontent\.com\/Freedom-guy\/Iron-Key-Games\/main\/games\//);
+  assert.match(read("games.js"), /link\.download = file/);
+  assert.doesNotMatch(read("game.html"), /goatcounter|gc\.zgo\.at/i);
+});
+
+test("changelog includes the releases through v3 in order", () => {
+  const html = read("changelog.html");
+  const versions = ["Iron Key v3 —", "Iron Key v2.9 —", "Iron Key v2.8 —", "Iron Key v2.7 —"];
+  let previous = -1;
+  for (const version of versions) {
+    const position = html.indexOf(version);
+    assert.ok(position > previous, version);
+    previous = position;
+  }
+});

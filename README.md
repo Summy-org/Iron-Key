@@ -34,13 +34,13 @@ Join the Discord: https://discord.gg/Qe9RcwY4C — it's where most setup help an
 
 ## Game library
 
-The catalog is adapted from [Freedom-guy's Iron Key Games collection](https://github.com/Freedom-guy/Iron-Key-Games). Individual games open on the original collection's site. Game creators retain their respective rights.
+The catalog is adapted from [Freedom-guy's Iron Key Games collection](https://github.com/Freedom-guy/Iron-Key-Games). Individual games open on the original collection's site and can be downloaded as HTML from their detail pages. Some games require an internet connection for assets. Game creators retain their respective rights.
 
 The checked-in catalog was generated from upstream tree `eafe4436713b42b41842e3a94f2f8a037b0e4d72`. To refresh it with Node.js 18 or newer, run `node scripts/update-games.mjs` and review the resulting changes. This requires access to the GitHub API.
 
 ## Site checks
 
-Run `node --test tests/site.test.cjs` from the repository root. Serve the directory over HTTP to preview the site, for example with `python -m http.server`.
+Run `node --test` from the repository root. Serve the directory over HTTP to preview the site, for example with `python -m http.server`.
 
 GoatCounter runs on the main site pages and the game library homepage. The individual game detail page has no GoatCounter script.
 

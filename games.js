@@ -14,6 +14,7 @@
     return url;
   };
   const sourceUrl = file => "https://freedom-guy.github.io/Iron-Key-Games/games/" + encodeURIComponent(file);
+  const rawUrl = file => "https://raw.githubusercontent.com/Freedom-guy/Iron-Key-Games/main/games/" + encodeURIComponent(file);
   const validGame = g => g && typeof g.file === "string" &&
     /^IKS-[^/\\]+\.html$/i.test(g.file) && typeof g.title === "string" &&
     typeof g.category === "string";
@@ -54,6 +55,37 @@
     description.textContent = "Open the original game in your browser.";
     play.href = sourceUrl(game.file);
     play.hidden = false;
+    const download = byId("download-game");
+    download.hidden = false;
+    download.addEventListener("click", () => downloadGame(game.file, download));
+  }
+
+  async function downloadGame(file, button) {
+    const message = byId("download-status");
+    const fallback = byId("download-fallback");
+    button.disabled = true;
+    fallback.hidden = true;
+    message.textContent = "Preparing HTML download…";
+    try {
+      const response = await fetch(rawUrl(file));
+      if (!response.ok) throw new Error("Download unavailable");
+      const blob = new Blob([await response.blob()], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = file;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      message.textContent = "HTML download started. Some games may need an internet connection for assets.";
+    } catch (_) {
+      message.textContent = "Could not download the HTML file. You can open the source file directly.";
+      fallback.href = rawUrl(file);
+      fallback.hidden = false;
+    } finally {
+      button.disabled = false;
+    }
   }
 
   function render() {
