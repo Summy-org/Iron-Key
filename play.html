@@ -23,6 +23,7 @@
     <header class="player-bar">
       <a id="player-back" href="games.html">← Back to games</a>
       <span id="player-title">Iron Key Games</span>
+      <button class="player-button" id="player-reload" type="button">Reload</button>
       <button class="player-button" id="fullscreen-button" type="button">Fullscreen</button>
       <span class="player-notice" id="fullscreen-notice" role="status"></span>
     </header>
@@ -31,7 +32,7 @@
         <p id="player-status" role="status" aria-live="polite">Loading game…</p>
         <button class="player-button" id="player-retry" type="button" hidden>Try again</button>
       </div>
-      <iframe id="game-player" title="Game player" sandbox="allow-scripts allow-pointer-lock" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
+      <iframe id="game-player" title="Game player" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allow="fullscreen; autoplay; gamepad" allowfullscreen hidden></iframe>
     </div>
   </main>
   <script src="player.js" defer></script>

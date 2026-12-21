@@ -108,10 +108,12 @@ test("games open in a dedicated fullscreen-capable player tab", () => {
   assert.match(detail, /Download game \(HTML\)/);
   assert.match(detail, /id="play-game" target="_blank" rel="noopener"/);
   assert.match(read("games.js"), /new URL\("play\.html", location\.href\)/);
-  assert.match(player, /<iframe id="game-player"[^>]*sandbox="allow-scripts allow-pointer-lock"/);
-  assert.doesNotMatch(player, /allow-same-origin|goatcounter|gc\.zgo\.at/i);
+  assert.match(player, /<iframe id="game-player"[^>]*sandbox="allow-scripts allow-same-origin allow-pointer-lock"/);
+  assert.doesNotMatch(player, /goatcounter|gc\.zgo\.at/i);
   assert.match(player, /id="fullscreen-button"/);
   assert.match(read("player.js"), /requestFullscreen\(\)/);
-  assert.match(read("player.js"), /frame\.srcdoc =/);
+  assert.match(read("player.js"), /frame\.src =/);
+  assert.doesNotMatch(read("player.js"), /\bfetch\(/);
+  assert.match(player, /id="player-reload"/);
   assert.doesNotMatch(read("games.js"), /button\.textContent = "Download game"/);
 });

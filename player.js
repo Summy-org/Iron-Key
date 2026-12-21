@@ -4,16 +4,14 @@
   const page = new URL(location.href);
   const file = page.searchParams.get("game");
   const shell = byId("player-shell");
-  const frame = byId("game-player");
+  let frame = byId("game-player");
   const message = byId("player-message");
   const status = byId("player-status");
   const retry = byId("player-retry");
+  const reload = byId("player-reload");
   const fullscreen = byId("fullscreen-button");
   const notice = byId("fullscreen-notice");
-
-  function updateFullscreen() {
-    fullscreen.textContent = document.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
-  }
+  let timer;
 
   fullscreen.disabled = !document.fullscreenEnabled;
   if (fullscreen.disabled) fullscreen.title = "Fullscreen is unavailable in this browser";
@@ -26,60 +24,61 @@
       notice.textContent = "Fullscreen is unavailable in this browser.";
     }
   });
-  document.addEventListener("fullscreenchange", updateFullscreen);
-  retry.addEventListener("click", loadGame);
+  document.addEventListener("fullscreenchange", () => {
+    fullscreen.textContent = document.fullscreenElement ? "Exit fullscreen" : "Fullscreen";
+  });
 
-  function prepareHtml(html, originalUrl) {
-    const doc = new DOMParser().parseFromString(html, "text/html");
-    let base = doc.querySelector("base[href]");
-    if (!base) {
-      base = doc.createElement("base");
-      doc.head.prepend(base);
-    }
-    let resolved;
-    try { resolved = new URL(base.getAttribute("href") || originalUrl, originalUrl); }
-    catch (_) { resolved = new URL(originalUrl); }
-    base.href = /^https?:$/.test(resolved.protocol) ? resolved.href : originalUrl;
-    return "<!DOCTYPE html>\n" + doc.documentElement.outerHTML;
-  }
-
-  async function loadGame() {
+  function loadGame() {
+    clearTimeout(timer);
     retry.hidden = true;
     message.hidden = false;
-    frame.hidden = true;
     status.textContent = "Loading game…";
-    try {
-      const catalogResponse = await fetch("games-data.json");
-      if (!catalogResponse.ok) throw new Error("Library unavailable");
-      const catalog = await catalogResponse.json();
-      const game = Array.isArray(catalog) && catalog.find(item => item.file === file);
-      if (!game || !/^IKS-[^/\\]+\.html$/i.test(game.file)) {
-        status.textContent = "Game not found. Return to the library to choose another game.";
-        return;
-      }
-      const back = new URL("game.html", location.href);
-      back.searchParams.set("game", game.file);
-      for (const key of ["q", "category"]) {
-        if (page.searchParams.has(key)) back.searchParams.set(key, page.searchParams.get(key));
-      }
-      byId("player-back").href = back.href;
-      byId("player-title").textContent = game.title;
-      document.title = game.title + " | Iron Key Games";
-      const encoded = encodeURIComponent(game.file);
-      const rawUrl = "https://raw.githubusercontent.com/Freedom-guy/Iron-Key-Games/main/games/" + encoded;
-      const originalUrl = "https://freedom-guy.github.io/Iron-Key-Games/games/" + encoded;
-      const response = await fetch(rawUrl);
-      if (!response.ok) throw new Error("Game unavailable");
-      const html = await response.text();
-      frame.title = game.title + " game player";
-      frame.srcdoc = prepareHtml(html, originalUrl);
-      frame.hidden = false;
-      message.hidden = true;
-    } catch (_) {
-      status.textContent = "Could not load this game. Check your connection and try again.";
-      retry.hidden = false;
+    if (!file || file.length > 250 || !/^IKS-[^/\\%?#\x00-\x1f]+\.html$/i.test(file)) {
+      status.textContent = "Game not found. Return to the library to choose another game.";
+      reload.disabled = true;
+      return;
     }
+
+    const back = new URL("game.html", location.href);
+    back.searchParams.set("game", file);
+    for (const key of ["q", "category"]) {
+      if (page.searchParams.has(key)) back.searchParams.set(key, page.searchParams.get(key));
+    }
+    byId("player-back").href = back.href;
+    const title = file.slice(4, -5).replace(/-/g, " ");
+    byId("player-title").textContent = title;
+    document.title = title + " | Iron Key Games";
+    if (frame.hasAttribute("src")) {
+      const next = frame.cloneNode(false);
+      next.removeAttribute("src");
+      frame.replaceWith(next);
+      frame = next;
+      watchFrame(frame);
+    }
+    frame.title = title + " game player";
+    frame.hidden = false;
+    // Load the game document directly so its own scripts and relative assets work.
+    frame.src = "https://freedom-guy.github.io/Iron-Key-Games/games/" + encodeURIComponent(file);
+    timer = setTimeout(() => {
+      status.textContent = "This game is taking longer than expected. Try reloading it.";
+      retry.hidden = false;
+    }, 15000);
   }
 
+  function watchFrame(element) {
+    element.addEventListener("load", () => {
+      clearTimeout(timer);
+      message.hidden = true;
+    });
+    element.addEventListener("error", () => {
+      clearTimeout(timer);
+      status.textContent = "Could not load this game. Try again.";
+      message.hidden = false;
+      retry.hidden = false;
+    });
+  }
+  watchFrame(frame);
+  retry.addEventListener("click", loadGame);
+  reload.addEventListener("click", loadGame);
   loadGame();
 })();
