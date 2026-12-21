@@ -20,6 +20,7 @@ Some devices — school laptops, work machines, locked-down tablets — block sp
 | **IronKey VM** | v1.2.0 (macOS) | A virtual machine that lets you run other software on a restricted device. Needs manual setup — a step-by-step tutorial is included on the download page. |
 | **IronKey Zero** | Available | A custom Minecraft launcher. Self-contained, no setup required. |
 | **Media-Key** | Available | A custom media player for organizing and watching your own video files. Self-contained, no setup required. Built by Freedom Guy. |
+| **Iron Key Games** | Available | A searchable browser game catalog credited to Freedom-guy. |
 
 Visit the site for current status, and check the changelog or our Discord for updates. More tools for other blocked software are planned.
 
@@ -30,6 +31,18 @@ Use these tools in line with the rules that apply to your device (school, employ
 ## Community
 
 Join the Discord: https://discord.gg/Qe9RcwY4C — it's where most setup help and announcements happen.
+
+## Game library
+
+The catalog is adapted from [Freedom-guy's Iron Key Games collection](https://github.com/Freedom-guy/Iron-Key-Games). Games open in a dedicated Iron Key player tab with a fullscreen control. HTML downloads remain on the detail page. The player opens the published game HTML directly from Freedom-guy's site on demand, so the game can load its own relative assets. Some games require an internet connection for assets or features that the isolated player may not support. Game creators retain their respective rights.
+
+The checked-in catalog was generated from upstream tree `eafe4436713b42b41842e3a94f2f8a037b0e4d72`. To refresh it with Node.js 18 or newer, run `node scripts/update-games.mjs` and review the resulting changes. This requires access to the GitHub API.
+
+## Site checks
+
+Run `node --test` from the repository root. Serve the directory over HTTP to preview the site, for example with `python -m http.server`.
+
+GoatCounter runs on the main site pages and the game library homepage. The individual game detail page has no GoatCounter script.
 
 ## Legal
 

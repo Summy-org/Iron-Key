@@ -8,7 +8,17 @@
 <meta property="og:title" content="Join our Discord — Iron Key Syndicate">
 <meta property="og:description" content="Scan the QR code or copy the link to join the Iron Key Syndicate Discord.">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Iron Key Syndicate">
+<meta property="og:url" content="https://summy-org.github.io/Iron-Key/discord.html">
+<meta property="og:image" content="https://summy-org.github.io/Iron-Key/og.jpg">
+<meta property="og:image:secure_url" content="https://summy-org.github.io/Iron-Key/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="Iron Key Syndicate logo">
+<meta name="twitter:image" content="https://summy-org.github.io/Iron-Key/og.jpg">
+<meta name="twitter:image:alt" content="Iron Key Syndicate logo">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -20,6 +30,7 @@
     <a href="index.html#products">Products</a>
     <a href="index.html#about">About</a>
     <a href="changelog.html">Changelog</a>
+    <a href="games.html">Games</a>
   </nav>
 </header>
 
@@ -47,20 +58,23 @@
 
 <footer>
   <div class="cols">
-    <div><h4>Products</h4><a href="blox.html">IronKey Blox</a><a href="vm.html">IronKey VM</a><a href="zero.html">IronKey Zero</a><a href="media-key.html">Media-Key</a></div>
+    <div><h4>Products</h4><a href="blox.html">IronKey Blox</a><a href="vm.html">IronKey VM</a><a href="zero.html">IronKey Zero</a><a href="media-key.html">Media-Key</a><a href="games.html">Iron Key Games</a></div>
     <div><h4>About</h4><a href="index.html#about">Why Iron Key Syndicate</a><a href="index.html#community">Credits</a><a href="changelog.html">Changelog</a></div>
     <div><h4>Community</h4><a href="discord.html">Discord</a></div>
     <div><h4>Legal</h4><a href="terms.html">Terms of Service</a><p>Not affiliated with Roblox Corporation, Mojang, Microsoft, or any other software maker. All trademarks belong to their owners.</p></div>
   </div>
   <p class="fine">Iron Key Syndicate. Use these tools in line with the rules that apply to your device.</p>
 </footer>
-<script data-goatcounter="https://ironkey.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://ironkey.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="tos.js" defer></script>
 <script>
   document.getElementById('copy-btn').addEventListener('click', function(){
     var input = document.getElementById('discord-link');
     input.select();
-    navigator.clipboard.writeText(input.value).then(function(){
+    Promise.resolve().then(function(){
+      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+      return navigator.clipboard.writeText(input.value);
+    }).then(function(){
       var btn = document.getElementById('copy-btn');
       var original = btn.textContent;
       btn.textContent = 'Copied!';
@@ -72,3 +86,4 @@
 </script>
 </body>
 </html>
+

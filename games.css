@@ -1,0 +1,48 @@
+.games-site [hidden]{display:none!important}
+.games-hero{padding:70px 24px 48px}
+.games-mark{display:block;width:64px;height:64px;object-fit:contain;margin:0 auto 20px;border:1px solid var(--line);border-radius:16px}
+.games-hero .lede,.game-detail .lede{margin-bottom:0}
+.games-credit{position:relative;max-width:980px;margin:24px auto 0;padding:12px 48px 12px 18px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--mid);font-size:.9rem}
+.games-credit p{margin:0}
+.games-credit a{color:var(--blue);text-underline-offset:3px}
+.games-credit button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:transparent;border:0;color:var(--mid);font-size:1.5rem;cursor:pointer;padding:4px 8px}
+.games-library{max-width:1028px;margin:0 auto;padding:48px 24px 64px}
+.games-library h2{margin:0 0 26px;max-width:none}
+.games-library h2::after{left:0;transform:none}
+.games-filters{display:flex;align-items:end;gap:14px;flex-wrap:wrap}
+.games-filters label{display:flex;flex:1 1 200px;flex-direction:column;gap:5px;color:var(--mid);font-size:.9rem;font-weight:600}
+.games-filters input,.games-filters select{width:100%;min-width:0;padding:12px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;color:var(--ink);font:inherit;font-size:1rem}
+.games-filters .btn{padding:12px 20px}
+#game-status{color:var(--mid);font-size:.9rem;margin:20px 0 12px}
+.game-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.game-card{display:flex;align-items:center;gap:14px;padding:17px;background:var(--panel);border:1px solid var(--line);border-radius:14px;text-decoration:none;min-width:0;transition:border-color .15s ease,transform .15s ease}
+.game-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.game-card img{flex:none;object-fit:contain;border:1px solid var(--line);border-radius:10px}
+.game-card strong,.game-tag{display:block;overflow-wrap:anywhere}
+.game-card strong{font:700 1rem/1.3 "Space Grotesk",system-ui,sans-serif}
+.game-tag{font-size:.8rem;color:var(--mid);margin-top:4px}
+#more-games,#retry-games{margin:24px auto 0;display:block}
+.games-footer{text-align:center;color:var(--mid);font-size:.9rem;border-top:1px solid var(--line)}
+.game-detail .back{display:block}
+.game-detail .btns{margin-top:24px}
+@media(max-width:1028px){.games-credit{margin:20px 24px 0}}
+@media(max-width:600px){.games-hero{padding:48px 18px 36px}.games-library{padding:36px 18px 48px}.games-site .bar{padding:12px 16px}.games-site nav{gap:14px;flex-wrap:wrap}.games-credit{margin:16px 18px 0}}
+@media(prefers-reduced-motion:reduce){.game-card{transition:none}.game-card:hover{transform:none}}
+
+.games-hero .btns{margin-top:20px}
+
+
+.player-page{margin:0;overflow:hidden;background:#111}
+.player-shell{height:100vh;height:100dvh;display:flex;flex-direction:column;background:#111;color:#fff}
+.player-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:8px 14px;background:var(--panel);color:var(--ink);border-bottom:1px solid var(--line)}
+.player-bar a{color:var(--mid);font-size:.88rem;text-decoration:none;white-space:nowrap}
+.player-bar a:hover{color:var(--blue)}
+#player-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.player-button{padding:7px 12px;border:1px solid var(--line);border-radius:8px;background:var(--chip);color:var(--ink);font:600 .88rem/1.3 system-ui,sans-serif;cursor:pointer}
+.player-button:disabled{opacity:.55;cursor:default}
+.player-stage{position:relative;display:flex;flex:1;min-height:0}
+#game-player{display:block;width:100%;height:100%;border:0;background:#111}
+.player-message{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#eee;text-align:center;padding:20px}
+.player-notice{font-size:.8rem;color:var(--mid)}
+.player-notice:empty{display:none}
+.player-shell:fullscreen{width:100%;height:100%;background:#111}

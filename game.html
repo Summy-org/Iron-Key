@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Game | Iron Key Games</title>
+  <meta property="og:title" content="Game | Iron Key Games">
+  <meta property="og:description" content="Explore a game from the Iron Key Games collection.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:site_name" content="Iron Key Syndicate">
+  <meta property="og:url" content="https://summy-org.github.io/Iron-Key/game.html">
+  <meta property="og:image" content="https://summy-org.github.io/Iron-Key/og.jpg">
+  <meta property="og:image:secure_url" content="https://summy-org.github.io/Iron-Key/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="675">
+  <meta property="og:image:alt" content="Iron Key Syndicate logo">
+  <meta name="twitter:image" content="https://summy-org.github.io/Iron-Key/og.jpg">
+  <meta name="twitter:image:alt" content="Iron Key Syndicate logo">
+  <link rel="icon" href="games-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="games.css">
+</head>
+<body class="games-site">
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.png" alt=""><span>IRON KEY SYNDICATE</span></a>
+    <nav aria-label="Main">
+      <a href="index.html#products">Products</a>
+      <a href="index.html#about">About</a>
+      <a href="games.html">Games</a>
+    </nav>
+  </header>
+  <main class="hero game-detail">
+    <a class="back" href="games.html" id="back-to-games">← Back to games</a>
+    <img class="games-mark" src="games-icon.svg" alt="">
+    <span class="eyebrow" id="detail-category">Browser game</span>
+    <h1 id="detail-title">Loading game…</h1>
+    <p class="lede" id="detail-description" role="status">Checking the game library.</p>
+    <div class="btns">
+      <a class="btn arrow" id="play-game" target="_blank" rel="noopener" hidden>Play game in new tab</a>
+      <button class="btn alt" id="download-game" type="button" hidden>Download game (HTML)</button>
+    </div>
+    <p id="download-status" role="status" aria-live="polite"></p>
+    <a class="back" id="download-fallback" target="_blank" rel="noopener noreferrer" hidden>Open HTML file directly</a>
+  </main>
+  <footer class="games-footer">Collection by <a href="https://github.com/Freedom-guy" target="_blank" rel="noopener noreferrer">Freedom-guy</a> · <a href="games.html">Game library</a></footer>
+  <script src="games.js?v=4" defer></script>
+  <script src="tos.js" defer></script>
+</body>
+</html>
