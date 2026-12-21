@@ -101,3 +101,10 @@ test("changelog includes the releases through v3 in order", () => {
     previous = position;
   }
 });
+
+test("game downloads are available from the library and detail page", () => {
+  assert.match(read("game.html"), /Download game \(HTML\)/);
+  assert.match(read("games.html"), /Download game on any card/);
+  assert.match(read("games.js"), /button\.textContent = "Download game"/);
+  assert.match(read("games.js"), /downloadGame\(game\.file, button, message, fallback\)/);
+});

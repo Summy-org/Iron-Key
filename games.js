@@ -60,9 +60,7 @@
     download.addEventListener("click", () => downloadGame(game.file, download));
   }
 
-  async function downloadGame(file, button) {
-    const message = byId("download-status");
-    const fallback = byId("download-fallback");
+  async function downloadGame(file, button, message = byId("download-status"), fallback = byId("download-fallback")) {
     button.disabled = true;
     fallback.hidden = true;
     message.textContent = "Preparing HTML download…";
@@ -109,7 +107,25 @@
       tag.textContent = game.category;
       content.append(title, tag);
       link.append(image, content);
-      fragment.append(link);
+      const card = document.createElement("article");
+      card.className = "game-card-wrap";
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "game-download";
+      button.textContent = "Download game";
+      button.setAttribute("aria-label", "Download " + game.title + " as HTML");
+      const message = document.createElement("span");
+      message.className = "game-download-status";
+      message.setAttribute("role", "status");
+      const fallback = document.createElement("a");
+      fallback.className = "game-download-fallback";
+      fallback.textContent = "Open HTML file directly";
+      fallback.target = "_blank";
+      fallback.rel = "noopener noreferrer";
+      fallback.hidden = true;
+      button.addEventListener("click", () => downloadGame(game.file, button, message, fallback));
+      card.append(link, button, message, fallback);
+      fragment.append(card);
     }
     grid.replaceChildren(fragment);
     byId("more-games").hidden = matches.length <= limit;
