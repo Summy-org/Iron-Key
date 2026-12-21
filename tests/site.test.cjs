@@ -125,3 +125,13 @@ test("game tabs can return without accumulating tabs", () => {
   assert.match(read("player.js"), /addEventListener\("popstate"/);
   assert.match(read("player.js"), /location\.replace\(backLink\.href\)/);
 });
+
+test("IronKey Zero highlights and downloads v2 while retaining the previous version", () => {
+  const home = read("index.html");
+  const zero = read("zero.html");
+  assert.match(home, /href="zero\.html"[\s\S]*?Updated · v2/);
+  assert.match(zero, /href="downloads\/IronKey_Zero_v2\.html" download/);
+  assert.match(zero, /href="downloads\/IronKey_Zero\.html" download/);
+  assert.match(read("changelog.html"), /IronKey Zero v2/);
+  assert.match(read("README.md"), /\*\*IronKey Zero\*\* \| v2 available/);
+});

@@ -18,7 +18,7 @@ Some devices — school laptops, work machines, locked-down tablets — block sp
 |---|---|---|
 | **IronKey Blox** | Early build (macOS) | An alternative way to play Roblox on devices where Roblox itself is blocked. Needs manual setup — a step-by-step tutorial is included on the download page. |
 | **IronKey VM** | v1.2.0 (macOS) | A virtual machine that lets you run other software on a restricted device. Needs manual setup — a step-by-step tutorial is included on the download page. |
-| **IronKey Zero** | Available | A custom Minecraft launcher. Self-contained, no setup required. |
+| **IronKey Zero** | v2 available | A custom Minecraft launcher. Self-contained, no setup required. |
 | **Media-Key** | Available | A custom media player for organizing and watching your own video files. Self-contained, no setup required. Built by Freedom Guy. |
 | **Iron Key Games** | Available | A searchable browser game catalog credited to Freedom-guy. |
 
