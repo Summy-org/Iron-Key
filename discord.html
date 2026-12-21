@@ -20,6 +20,7 @@
     <a href="index.html#products">Products</a>
     <a href="index.html#about">About</a>
     <a href="changelog.html">Changelog</a>
+    <a href="games.html">Games</a>
   </nav>
 </header>
 
@@ -47,20 +48,22 @@
 
 <footer>
   <div class="cols">
-    <div><h4>Products</h4><a href="blox.html">IronKey Blox</a><a href="vm.html">IronKey VM</a><a href="zero.html">IronKey Zero</a><a href="media-key.html">Media-Key</a></div>
+    <div><h4>Products</h4><a href="blox.html">IronKey Blox</a><a href="vm.html">IronKey VM</a><a href="zero.html">IronKey Zero</a><a href="media-key.html">Media-Key</a><a href="games.html">Iron Key Games</a></div>
     <div><h4>About</h4><a href="index.html#about">Why Iron Key Syndicate</a><a href="index.html#community">Credits</a><a href="changelog.html">Changelog</a></div>
-    <div><h4>Community</h4><a href="discord.html">Discord</a></div>
     <div><h4>Legal</h4><a href="terms.html">Terms of Service</a><p>Not affiliated with Roblox Corporation, Mojang, Microsoft, or any other software maker. All trademarks belong to their owners.</p></div>
   </div>
   <p class="fine">Iron Key Syndicate. Use these tools in line with the rules that apply to your device.</p>
 </footer>
-<script data-goatcounter="https://ironkey.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://ironkey.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="tos.js" defer></script>
 <script>
   document.getElementById('copy-btn').addEventListener('click', function(){
     var input = document.getElementById('discord-link');
     input.select();
-    navigator.clipboard.writeText(input.value).then(function(){
+    Promise.resolve().then(function(){
+      if (!navigator.clipboard) throw new Error('Clipboard unavailable');
+      return navigator.clipboard.writeText(input.value);
+    }).then(function(){
       var btn = document.getElementById('copy-btn');
       var original = btn.textContent;
       btn.textContent = 'Copied!';
@@ -72,3 +75,4 @@
 </script>
 </body>
 </html>
+

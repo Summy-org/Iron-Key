@@ -19,7 +19,7 @@
         '<li>Iron Key Syndicate is not responsible for any consequences of using these tools on a device or network you do not control.</li>' +
       '</ul>' +
       '<div class="dialog-btns">' +
-        '<a class="btn alt" id="tos-decline" href="https://www.google.com">Leave this site</a>' +
+        '<a class="btn alt" id="tos-decline" href="about:blank">Leave this site</a>' +
         '<button type="button" class="btn" id="tos-accept">I understand and accept</button>' +
       '</div>' +
     '</div>';
@@ -37,3 +37,4 @@
     dialog.showModal();
   }
 })();
+

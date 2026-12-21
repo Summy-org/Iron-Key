@@ -1,35 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Iron Key Games | Iron Key Syndicate</title>
-<meta name="description" content="Browse and play the Iron Key Games collection.">
-<link rel="icon" href="icon.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
-<style>
-html,body{height:100%;overflow:hidden}
-body{display:flex;flex-direction:column}
-.bar{flex:0 0 auto}
-.games-credit{flex:0 0 auto;margin:0;padding:10px 20px;text-align:center;font-size:.82rem;color:#a5a5a5;background:#111;border-bottom:1px solid #252525}.games-credit a{color:#d5d5d5;text-decoration:underline;text-underline-offset:3px}.games-credit-inner{position:relative;max-width:1100px;margin:0 auto;padding-right:34px}.games-credit-close{position:absolute;right:0;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#999;font-size:20px;line-height:1;padding:4px 8px;cursor:pointer}.games-credit-close:hover{color:#fff}.games-embed{display:block;position:relative;flex:1 1 auto;min-height:420px;overflow:hidden;background:#0e0e0e}
-.games-frame{display:block;width:calc(100% + 20px);height:100%;min-height:420px;border:0;background:#0e0e0e}
-@media(max-width:600px){.bar{padding:12px 16px;gap:10px}nav{gap:14px;font-size:.86rem}.games-embed{min-height:360px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Search and browse the Iron Key Games collection.">
+  <title>Iron Key Games | Iron Key Syndicate</title>
+  <link rel="icon" href="games-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="games.css">
 </head>
-<body>
-<header class="bar">
-  <a class="brand" href="index.html"><img src="icon.png" alt="Iron Key Syndicate"><span>IRON KEY SYNDICATE</span></a>
-  <nav aria-label="Main">
-    <a href="index.html#products">Products</a>
-    <a href="index.html#about">About</a>
-    <a href="changelog.html">Changelog</a>
-    <a href="discord.html">Discord</a>
-  </nav>
-</header>
-<div class="games-credit" id="games-credit"><div class="games-credit-inner">Huge thanks to <a href="https://github.com/Freedom-guy" target="_blank" rel="noopener noreferrer">Freedom-guy</a> for creating the Iron Key Games collection. This page features their work. <a href="https://github.com/Freedom-guy/Iron-Key-Games" target="_blank" rel="noopener noreferrer">View the original project on GitHub</a>.<button class="games-credit-close" type="button" aria-label="Dismiss credit" title="Dismiss" onclick="this.closest('.games-credit').remove()">×</button></div></div>
-<div class="games-embed"><iframe class="games-frame" src="https://freedom-guy.github.io/Iron-Key-Games/" title="Iron Key Games" allow="fullscreen; autoplay; gamepad" allowfullscreen loading="eager" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-<script data-goatcounter="https://ironkey.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-<script src="tos.js" defer></script>
+<body class="games-site">
+  <header class="bar">
+    <a class="brand" href="index.html"><img src="icon.png" alt=""><span>IRON KEY SYNDICATE</span></a>
+    <nav aria-label="Main">
+      <a href="index.html#products">Products</a>
+      <a href="index.html#about">About</a>
+      <a href="changelog.html">Changelog</a>
+      <a href="games.html" aria-current="page">Games</a>
+    </nav>
+  </header>
+  <main>
+    <section class="hero games-hero">
+      <img class="games-mark" src="games-icon.svg" alt="">
+      <span class="eyebrow">Browser games</span>
+      <h1>Iron Key Games</h1>
+      <p class="lede">Explore the collection, find a favorite, and open it in your browser.</p>
+    </section>
+    <aside class="games-credit" id="games-credit">
+      <p>Thanks to <a href="https://github.com/Freedom-guy" target="_blank" rel="noopener noreferrer">Freedom-guy</a> for creating the <a href="https://github.com/Freedom-guy/Iron-Key-Games" target="_blank" rel="noopener noreferrer">original collection</a>.</p>
+      <button type="button" id="dismiss-credit" aria-label="Dismiss attribution banner">×</button>
+    </aside>
+    <section class="games-library" aria-labelledby="library-title">
+      <h2 id="library-title">Game library</h2>
+      <div class="games-filters">
+        <label>Search games <input id="game-search" type="search" placeholder="Search by title" autocomplete="off"></label>
+        <label>Category <select id="game-category"><option value="">All categories</option></select></label>
+        <button class="btn alt" id="random-game" type="button" disabled>Surprise me</button>
+      </div>
+      <p id="game-status" role="status" aria-live="polite">Loading games…</p>
+      <div class="game-grid" id="game-grid"></div>
+      <button class="btn alt" id="more-games" type="button" hidden>Show more</button>
+      <button class="btn alt" id="retry-games" type="button" hidden>Try again</button>
+    </section>
+  </main>
+  <footer class="games-footer"><a href="index.html">Iron Key Syndicate</a> · <a href="terms.html">Terms of Service</a></footer>
+  <script src="games.js" defer></script>
+  <script src="tos.js" defer></script>
+  <script data-goatcounter="https://ironkey.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
