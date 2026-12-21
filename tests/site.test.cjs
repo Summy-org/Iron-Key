@@ -67,3 +67,18 @@ test("main pages use the HTTPS GoatCounter script", () => {
     assert.match(read(page), /src="https:\/\/gc\.zgo\.at\/count\.js"/, page);
   }
 });
+
+test("shared pages advertise the site preview image", () => {
+  const base = "https://summy-org.github.io/Iron-Key/";
+  for (const page of [...pages, "game.html"]) {
+    const html = read(page);
+    const url = base + (page === "index.html" ? "" : page);
+    assert.equal((html.match(/property="og:image"/g) || []).length, 1, page);
+    assert.ok(html.includes('property="og:image" content="' + base + 'og.jpg"'), page);
+    assert.ok(html.includes('property="og:url" content="' + url + '"'), page);
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), page);
+    assert.match(html, /property="og:title"/, page);
+    assert.match(html, /property="og:description"/, page);
+  }
+  assert.ok(exists("og.jpg"));
+});
