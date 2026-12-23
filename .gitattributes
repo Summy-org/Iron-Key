@@ -1,0 +1,2 @@
+games-local/**/Build/*.data.part* binary
+games-local/**/Build/*.wasm.part* binary

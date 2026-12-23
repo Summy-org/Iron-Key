@@ -38,6 +38,13 @@ The catalog is adapted from [Freedom-guy's Iron Key Games collection](https://gi
 
 The checked-in catalog was generated from upstream tree `eafe4436713b42b41842e3a94f2f8a037b0e4d72`. To refresh it with Node.js 18 or newer, run `node scripts/update-games.mjs` and review the resulting changes. This requires access to the GitHub API.
 
+Locally hosted games are listed in `local-games.json`. Each entry uses a file name such as
+`local-clover-pit.html` and loads `games-local/clover-pit/index.html`. Add the complete
+game build under that folder and record its title, category, and ISO date in the manifest.
+The New games section displays dated entries for 30 days. Existing games without dates
+sort alphabetically after dated entries when Newest added is selected. Check that you
+have permission to publish each build and its assets.
+
 ## Site checks
 
 Run `node --test` from the repository root. Serve the directory over HTTP to preview the site, for example with `python -m http.server`.

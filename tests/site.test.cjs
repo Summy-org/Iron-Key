@@ -48,7 +48,8 @@ test("catalog entries have unique safe paths and labels", () => {
 });
 
 test("games pages use the repository game icon and preserve attribution", () => {
-  for (const page of ["games.html", "game.html"]) assert.match(read(page), /src="games-icon\.svg"/);
+  assert.match(read("games.html"), /src="games-icon\.svg"/);
+  assert.doesNotMatch(read("game.html"), /class="games-mark"/);
   assert.match(read("games.html"), /Freedom-guy/);
   assert.match(read("games.html"), /id="dismiss-credit"/);
 });
@@ -111,7 +112,7 @@ test("games open in a dedicated fullscreen-capable player tab", () => {
   assert.match(player, /<iframe id="game-player"[^>]*sandbox="allow-scripts allow-same-origin allow-pointer-lock"/);
   assert.doesNotMatch(player, /goatcounter|gc\.zgo\.at/i);
   assert.match(player, /id="fullscreen-button"/);
-  assert.match(player, /src="player\.js\?v=4"/);
+  assert.match(player, /src="player\.js\?v=5"/);
   assert.match(read("player.js"), /requestFullscreen\(\)/);
   assert.match(read("player.js"), /frame\.src =/);
   assert.doesNotMatch(read("player.js"), /\bfetch\(/);

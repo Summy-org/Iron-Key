@@ -30,6 +30,7 @@ async function setup(failure = false, file = "IKS-2048.html") {
   const fetch = async url => {
     requests.push(url);
     if (url === "games-data.json") return {ok:true, json:async () => catalog};
+    if (url === "local-games.json") return {ok:true, json:async () => []};
     if (failure) throw Error("offline");
     return {ok:true, blob:async () => new Blob(["<!DOCTYPE html><title>2048</title>"])};
   };
@@ -45,7 +46,7 @@ test("downloads the selected HTML from the original source", async () => {
   const s = await setup();
   assert.equal(s.node("download-game").hidden, false);
   await s.node("download-game").click();
-  assert.equal(s.requests[1], "https://raw.githubusercontent.com/Freedom-guy/Iron-Key-Games/main/games/IKS-2048.html");
+  assert.equal(s.requests[2], "https://raw.githubusercontent.com/Freedom-guy/Iron-Key-Games/main/games/IKS-2048.html");
   assert.deepEqual(s.clicks, [{href:"blob:test", download:"IKS-2048.html"}]);
   assert.equal(s.blobs[0].type, "text/html");
   assert.match(await s.blobs[0].text(), /<!DOCTYPE html>/);
@@ -57,12 +58,12 @@ test("failed downloads offer the original file and allow retry", async () => {
   await s.node("download-game").click();
   assert.equal(s.clicks.length, 0);
   assert.equal(s.node("download-fallback").hidden, false);
-  assert.equal(s.node("download-fallback").href, s.requests[1]);
+  assert.equal(s.node("download-fallback").href, s.requests[2]);
   assert.equal(s.node("download-game").disabled, false);
 });
 
 test("unknown games cannot be downloaded", async () => {
   const s = await setup(false, "../not-a-game");
   assert.equal(s.node("download-game").hidden, true);
-  assert.equal(s.requests.length, 1);
+  assert.equal(s.requests.length, 2);
 });

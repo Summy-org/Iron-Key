@@ -34,24 +34,35 @@
       <a href="games.html" aria-current="page">Games</a>
     </nav>
   </header>
-  <main>
+  <main id="games-start">
     <section class="hero games-hero">
       <img class="games-mark" src="games-icon.svg" alt="">
       <span class="eyebrow">Browser games</span>
       <h1>Iron Key Games</h1>
       <p class="lede">Explore the collection and play games on Iron Key.</p>
-      <div class="btns"><a class="btn arrow" href="#library-title">Browse games</a></div>
+      <div class="btns"><a class="btn arrow" href="#games-start">Browse games</a></div>
     </section>
     <aside class="games-credit" id="games-credit">
       <p>Thanks to <a href="https://github.com/Freedom-guy" target="_blank" rel="noopener noreferrer">Freedom-guy</a> for creating the <a href="https://github.com/Freedom-guy/Iron-Key-Games" target="_blank" rel="noopener noreferrer">original collection</a>.</p>
       <button type="button" id="dismiss-credit" aria-label="Dismiss attribution banner">×</button>
     </aside>
+    <section class="games-library new-games" id="new-games" aria-labelledby="new-games-title" hidden>
+      <h2 id="new-games-title">New games</h2>
+      <p>Recently added to Iron Key Games.</p>
+      <div class="game-grid" id="new-game-grid"></div>
+    </section>
     <section class="games-library" aria-labelledby="library-title">
       <h2 id="library-title">Game library</h2>
-      <p>Select a game to play or download it from its detail page.</p>
+      <p>Select a game to play. HTML downloads are available for supported games.</p>
       <div class="games-filters">
         <label>Search games <input id="game-search" type="search" placeholder="Search by title" autocomplete="off"></label>
         <label>Category <select id="game-category"><option value="">All categories</option></select></label>
+        <label>Sort by <select id="game-sort">
+          <option value="title-asc">Title A–Z</option>
+          <option value="title-desc">Title Z–A</option>
+          <option value="category">Category</option>
+          <option value="newest">Newest added</option>
+        </select></label>
         <button class="btn alt" id="random-game" type="button" disabled>Surprise me</button>
       </div>
       <p id="game-status" role="status" aria-live="polite">Loading games…</p>
@@ -61,7 +72,7 @@
     </section>
   </main>
   <footer class="games-footer"><a href="index.html">Iron Key Syndicate</a> · <a href="terms.html">Terms of Service</a></footer>
-  <script src="games.js" defer></script>
+  <script src="games.js?v=5" defer></script>
   <script src="tos.js" defer></script>
   <script data-goatcounter="https://ironkey.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
