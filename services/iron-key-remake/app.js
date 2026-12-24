@@ -17,9 +17,10 @@ async function validateRange(url, size, fetcher = fetch) {
     response = await fetcher(parsed.href, { headers: { Range: "bytes=0-0" }, signal: AbortSignal.timeout(20000) });
   } catch { throw new Error("The configured bundle host could not be reached."); }
   const range = response.headers.get("content-range");
+  const status = response.status;
   if (response.body) await response.body.cancel().catch(() => {});
-  if (response.status !== 206 || range !== `bytes 0-0/${size}`) {
-    throw new Error("The bundle host must support byte ranges and serve the exact indexed archive.");
+  if (status !== 206 || range !== `bytes 0-0/${size}`) {
+    throw new Error(`The bundle range check failed (HTTP ${status}, Content-Range ${range || "missing"}).`);
   }
   return parsed.href;
 }
