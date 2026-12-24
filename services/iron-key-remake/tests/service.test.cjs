@@ -13,7 +13,7 @@ test("requires a configured authorized bundle and validates range hosting", asyn
   await assert.rejects(validateRange("http://example.com/a.zip", 10), /HTTPS/);
   await assert.rejects(validateRange("https://user:pass@example.com/a.zip", 10), /credentials/);
   await assert.rejects(validateRange("https://example.com/a.zip", 10,
-    async () => new Response("x", {status:200})), /byte ranges/);
+    async () => new Response("x", {status:200})), /range check failed/);
   const url = await validateRange("https://example.com/a.zip", 10,
     async () => new Response("x", {status:206, headers:{"content-range":"bytes 0-0/10"}}));
   assert.equal(url, "https://example.com/a.zip");
