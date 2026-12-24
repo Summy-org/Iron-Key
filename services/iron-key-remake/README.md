@@ -25,11 +25,11 @@ included. The service fails at startup if no authorized bundle is configured.
    `/__status`. The optional Blueprint is at
    `services/iron-key-remake/render.yaml`. See
    [Render Blueprint documentation](https://render.com/docs/infrastructure-as-code).
-2. The Blueprint points `IRON_KEY_BUNDLE_URL` at the exact Archive.org bundle used by
-   the upstream project. The server verifies the total size and range response at
-   startup. A matching size alone does not verify archive contents. If you use another
-   authorized copy, replace the URL in the host's environment settings. Keep signed
-   URLs and credentials in host settings, never in the repository.
+2. The Blueprint points `IRON_KEY_BUNDLE_URL` at the matching Archive.org ZIP mirror.
+   The server verifies the total size and range response at startup. A matching size
+   alone does not verify archive contents. If you use another authorized copy, replace
+   the URL in the host's environment settings. Keep signed URLs and credentials in
+   host settings, never in the repository.
 3. Alternatively, set `IRON_KEY_MIRROR_DIR` to an extracted
    `mirror/iron-key-remake.com` directory on the server. This requires enough persistent
    disk for the extracted files. The mirror option takes precedence over the URL.
