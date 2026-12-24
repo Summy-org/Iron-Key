@@ -11,5 +11,5 @@ services:
       - key: NODE_VERSION
         value: "20"
       - key: IRON_KEY_BUNDLE_URL
-        sync: false
+        value: https://archive.org/download/iron-key-remake-offline/iron-key-remake-offline.zip
 
