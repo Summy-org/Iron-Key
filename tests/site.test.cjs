@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
-const pages = ["index.html","blox.html","vm.html","zero.html","media-key.html","discord.html","changelog.html","terms.html","games.html"];
+const pages = ["index.html","blox.html","vm.html","zero.html","media-key.html","discord.html","changelog.html","terms.html","games.html","remake.html"];
 const read = name => fs.readFileSync(path.join(root, name), "utf8");
 const baseline = process.env.SITE_BASELINE
   ? new Set(JSON.parse(fs.readFileSync(process.env.SITE_BASELINE, "utf8"))) : new Set();
@@ -136,3 +136,15 @@ test("IronKey Zero highlights and downloads v2 while retaining the previous vers
   assert.match(read("changelog.html"), /IronKey Zero v2/);
   assert.match(read("README.md"), /\*\*IronKey Zero\*\* \| v2 available/);
 });
+
+test("Iron Key Remake is the sixth product and does not fake availability", () => {
+  const home = read("index.html");
+  const productCards = (home.match(/class="product" href=/g) || []).length;
+  assert.equal(productCards, 6);
+  assert.match(home, /<strong>6<\/strong><span>Products<\/span>/);
+  assert.match(home, /href="remake\.html"/);
+  assert.match(read("remake.html"), /id="launch-remake" hidden/);
+  assert.match(read("remake.js"), /Hosting setup required/);
+  assert.match(read("remake-config.json"), /"playUrl": ""/);
+});
+

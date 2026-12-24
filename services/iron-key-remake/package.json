@@ -1,0 +1,12 @@
+{
+  "name": "iron-key-remake-service",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dedicated streaming host for the Iron Key Remake browser port",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node app.js",
+    "test": "node --test"
+  }
+}
+

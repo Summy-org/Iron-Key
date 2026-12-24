@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: iron-key-remake
+    runtime: node
+    plan: free
+    rootDir: services/iron-key-remake
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /__status
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: IRON_KEY_BUNDLE_URL
+        sync: false
+
