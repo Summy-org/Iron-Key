@@ -139,6 +139,8 @@ class GameServer {
     this._resolvedPromise = null;
     this._dataOff = new Map();
     this._busy = new Map();
+    this._readActive = 0;
+    this._readWaiters = [];
     this._buildActive = 0;
     this._buildWaiters = [];
     // Pre-built, gzipped POST /data/batch answers, keyed by the same hash the
@@ -199,7 +201,7 @@ class GameServer {
    * requests. archive.org serves one connection at ~0.1 MB/s but ~8 at
    * ~0.8 MB/s, so splitting a large read is a large speed-up.
    */
-  async httpRangeParallel(start, end, chunk = 1024 * 1024, concurrency = 3) {
+  async httpRangeParallel(start, end, chunk = 1024 * 1024, concurrency = 4) {
     const total = end - start + 1;
     if (total <= chunk) return this.httpRange(start, end);
     const parts = [];
@@ -320,6 +322,17 @@ class GameServer {
   }
 
   /** Fetch a whole small member and cache it decompressed. */
+  async _withReadSlot(task) {
+    if (this._readActive >= 4) await new Promise((resolve) => this._readWaiters.push(resolve));
+    this._readActive++;
+    try {
+      return await task();
+    } finally {
+      this._readActive--;
+      this._readWaiters.shift()?.();
+    }
+  }
+
   async buildFullCache(name) {
     return this._withBuildSlot(() => this._buildFullCache(name));
   }
@@ -494,7 +507,10 @@ class GameServer {
   /** Read a range from either a local file or a (possibly cached) zip member. */
   async readRange(target, start, end) {
     if (target.file) return this._readFileSlice(target.file, start, end);
+    return this._withReadSlot(() => this._readRemoteRange(target, start, end));
+  }
 
+  async _readRemoteRange(target, start, end) {
     const name = target.name;
     const e = this.index.entries[name];
     const lock = await this._lock(name);
@@ -526,6 +542,10 @@ class GameServer {
   }
 
   async _streamMember(name, start, end, res) {
+    return this._withReadSlot(() => this._streamRemoteMember(name, start, end, res));
+  }
+
+  async _streamRemoteMember(name, start, end, res) {
     const e = this.index.entries[name];
     const lock = await this._lock(name);
     try {
@@ -819,7 +839,7 @@ class GameServer {
         if (s < 0 || end < s) throw new Error('bad range');
         return this.readRange(target, s, end);
       };
-      const parts = await mapLimit(runs, 2, readOne);
+      const parts = await mapLimit(runs, 4, readOne);
       const lengths = parts.map((p) => p.length);
       let out = Buffer.concat(parts);
       const gz = u.searchParams.get('gz') === '1';
