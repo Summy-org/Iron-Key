@@ -103,7 +103,9 @@ const postLog = (text) => { if (remoteLog) fetch('/log', { method: 'POST', body:
 		const dev = ' deviceMemory ' + (navigator.deviceMemory || '?') + ' GB, cores ' + navigator.hardwareConcurrency;
 		if (remoteLog && posted++ < 3) fetch('/log', { method: 'POST', body: '[page] CRASH (' + m.kind + ', ' + m.thread + ' thread, wasm heap ' + m.heap + ' MB,' + dev + ', ' + location.search + '): ' + m.text + '\n' + m.tail.join('\n') + '\n' }).catch(() => {});
 		const el = document.getElementById('hud');
-		if (el) { el.textContent = 'The game stopped (' + m.kind + '): ' + m.text.split('\n')[0].slice(0, 200) + (memory ? ' - this looks like a lack of memory: close other tabs and reload.' : ' - reload the page.'); el.style.color = '#f96'; }
+		const detail = [m.text, ...(Array.isArray(m.tail) ? m.tail.slice(-4) : [])].filter(Boolean).join('\n').slice(0, 700);
+		if (el) { el.textContent = 'The game stopped (' + m.kind + ', ' + m.thread + ' thread, ' + m.heap + ' MB WASM heap): ' + detail + (memory ? ' - this looks like a lack of memory: close this game tab and reload.' : ' - reload the page.'); el.style.color = '#f96'; }
+		if (window.ironKeyFail) window.ironKeyFail('The game worker stopped (' + m.kind + ', ' + m.thread + ' thread). ' + detail + (memory ? ' This looks like a memory limit.' : ''));
 	};
 }
 // ---- title screen: the game's own loading screen, LOADINGSCREEN_STARTUP (scaleform_frontend.rpf), redone in HTML ----------------------------------------
@@ -437,7 +439,11 @@ const worker = new Worker(BASE + '/loader.js');
 		if (ev.data.input) installInput(ev.data.input.memory, ev.data.input.block);
 		if (ev.data.audio) { audioPending = ev.data.audio; tryStartAudio(); }
 	};
-	worker.onerror = () => { window.ironKeyFail('The game engine stopped. Check the hosting service and try again.'); };
+	worker.onerror = (event) => {
+		const where = event.filename ? ' at ' + event.filename.split('/').pop() + (event.lineno ? ':' + event.lineno : '') : '';
+		const detail = (event.message || 'Worker error without a browser message').slice(0, 300);
+		window.ironKeyFail('The game engine worker stopped' + where + ': ' + detail + '. Check the browser console for the full error.');
+	};
 	worker.postMessage({
 		canvas: offscreen,
 		base: BASE,
