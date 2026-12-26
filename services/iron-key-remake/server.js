@@ -33,8 +33,11 @@ const { once } = require('events');
 
 const UA = 'iron-key-remake-desktop/1.0';
 const PREFIX = 'iron-key-remake-offline/mirror/iron-key-remake.com/';
-const FULL_CACHE_MAX = 64 * 1024 * 1024; // members <= this are cached whole
-const READ_CHUNK = 8 * 1024 * 1024; // compressed read granularity
+// Keep large engine modules out of the whole-file inflate path. The game.wasm
+// member is about 63 MiB uncompressed; inflating it alongside batched game data
+// can exceed the memory available on small hosting instances.
+const FULL_CACHE_MAX = 16 * 1024 * 1024; // members <= this are cached whole
+const READ_CHUNK = 2 * 1024 * 1024; // compressed read granularity
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -136,6 +139,8 @@ class GameServer {
     this._resolvedPromise = null;
     this._dataOff = new Map();
     this._busy = new Map();
+    this._buildActive = 0;
+    this._buildWaiters = [];
     // Pre-built, gzipped POST /data/batch answers, keyed by the same hash the
     // engine uses (sha1(version + ':' + body)). The engine asks for these with a
     // plain GET first so a CDN can cache them for every visitor.
@@ -194,7 +199,7 @@ class GameServer {
    * requests. archive.org serves one connection at ~0.1 MB/s but ~8 at
    * ~0.8 MB/s, so splitting a large read is a large speed-up.
    */
-  async httpRangeParallel(start, end, chunk = 4 * 1024 * 1024, concurrency = 8) {
+  async httpRangeParallel(start, end, chunk = 1024 * 1024, concurrency = 3) {
     const total = end - start + 1;
     if (total <= chunk) return this.httpRange(start, end);
     const parts = [];
@@ -303,8 +308,23 @@ class GameServer {
     }
   }
 
-  /** Fetch a whole member (<= FULL_CACHE_MAX) and cache it decompressed. */
+  async _withBuildSlot(task) {
+    if (this._buildActive >= 2) await new Promise((resolve) => this._buildWaiters.push(resolve));
+    this._buildActive++;
+    try {
+      return await task();
+    } finally {
+      this._buildActive--;
+      this._buildWaiters.shift()?.();
+    }
+  }
+
+  /** Fetch a whole small member and cache it decompressed. */
   async buildFullCache(name) {
+    return this._withBuildSlot(() => this._buildFullCache(name));
+  }
+
+  async _buildFullCache(name) {
     const e = this.index.entries[name];
     const { data: dataPath, meta: metaPath } = this._cachePaths(name);
     const tmp = dataPath + '.tmp';
@@ -326,6 +346,10 @@ class GameServer {
    * Deflate is a stream, so a range read requires inflating from the start.
    */
   async buildPrefixCache(name, needEnd) {
+    return this._withBuildSlot(() => this._buildPrefixCache(name, needEnd));
+  }
+
+  async _buildPrefixCache(name, needEnd) {
     const e = this.index.entries[name];
     const { data: dataPath, meta: metaPath } = this._cachePaths(name);
     const meta = this._readMeta(name) || { have: 0 };
@@ -795,7 +819,7 @@ class GameServer {
         if (s < 0 || end < s) throw new Error('bad range');
         return this.readRange(target, s, end);
       };
-      const parts = await mapLimit(runs, 8, readOne);
+      const parts = await mapLimit(runs, 2, readOne);
       const lengths = parts.map((p) => p.length);
       let out = Buffer.concat(parts);
       const gz = u.searchParams.get('gz') === '1';
