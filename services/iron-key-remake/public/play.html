@@ -396,7 +396,10 @@ let startSize = [1280, 720], wantSize = null;		// set below (module scope: insta
 if (!crossOriginIsolated) { document.getElementById('label').textContent = 'not cross-origin isolated: open the page over https (or localhost); the server sends COOP/COEP'; document.getElementById('label').style.color = '#e66'; }
 else {
 	const offscreen = canvas.transferControlToOffscreen();
-	await dropOldCache();
+	// Keep the browser's game-data cache on normal launches. Clearing it here can
+	// force a multi-gigabyte refetch and make every revisit as slow as the first.
+	// Use ?resetcache=1 only when troubleshooting stale browser data.
+	if (q.has('resetcache')) await dropOldCache();
 	// Low-memory profile (?low=1 forces it, ?low=0 forbids it; default: navigator.deviceMemory <= 4, which browsers report as 4 for 4 GB and less):
 	// every engine thread is a Web Worker of ~20 MB and the engine sizes its thread count from the core count, so pretend to have 2 cores (54 threads
 	// instead of 80-116); quarter the texture memory (texture quality 0 = top mip skipped on the GPU), no network stack, and the minimum ped/vehicle
