@@ -9,7 +9,7 @@ Site: https://summy-org.github.io/Iron-Key/
 Some devices — school laptops, work machines, locked-down tablets — block specific apps or sites. We build alternative software that does the same job, made to run where the original can't.
 
 - **Free.** No account, no subscription, no hidden cost.
-- **Direct downloads.** Every release comes straight from us, no third-party stores or installers.
+- **Direct access.** Iron Key links directly to its downloads and tools, and labels community-hosted projects clearly.
 - **Built for restricted devices.** Each tool is designed around the limits of the device it runs on.
 
 ## Products
@@ -21,7 +21,7 @@ Some devices — school laptops, work machines, locked-down tablets — block sp
 | **IronKey Zero** | v2 available | A custom Minecraft launcher. Self-contained, no setup required. |
 | **Media-Key** | Available | A custom media player for organizing and watching your own video files. Self-contained, no setup required. Built by Freedom Guy. |
 | **Iron Key Games** | Available | A searchable browser game catalog credited to Freedom-guy. |
-| **Iron Key Remake** | Hosting setup required | WebGPU browser port with a dedicated Node streaming service. See [deployment guide](services/iron-key-remake/README.md). |
+| **Iron Key Remake** | Community host | WebGPU browser game launched in a separate top-level tab with Efficiency, Balanced and Quality profiles. The game bundle is hosted outside this repository. |
 
 Visit the site for current status, and check the changelog or our Discord for updates. More tools for other blocked software are planned.
 
@@ -57,4 +57,3 @@ GoatCounter runs on the main site pages and the game library homepage. The indiv
 Full Terms of Service: see `terms.html`, also linked in the footer of every page on the site.
 
 Iron Key Syndicate is not affiliated with Roblox Corporation, Mojang, Microsoft, or any other software maker. All trademarks belong to their owners.
-

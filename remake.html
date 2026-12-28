@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iron Key Remake — Iron Key Syndicate</title>
-<meta name="description" content="Iron Key Remake is a browser experience powered by WebAssembly and WebGPU.">
+<meta name="description" content="Launch the community browser build of Iron Key Remake from Iron Key Syndicate.">
 <meta property="og:title" content="Iron Key Remake — Iron Key Syndicate">
-<meta property="og:description" content="A browser experience powered by WebAssembly and WebGPU.">
+<meta property="og:description" content="A WebGPU browser game with selectable performance profiles.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://summy-org.github.io/Iron-Key/remake.html">
 <meta property="og:image" content="https://summy-org.github.io/Iron-Key/og.jpg">
@@ -14,7 +14,15 @@
 <link rel="icon" href="remake-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
-<style>#launch-remake[hidden]{display:none}</style>
+<style>
+  .launch-grid article{display:flex;flex-direction:column;gap:12px}
+  .launch-grid .btn{align-self:flex-start;margin-top:auto}
+  .launch-grid .profile-tag{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:700}
+  #remake-status{min-height:1.5em}
+  .remake-note{max-width:780px;margin:28px auto 0}
+  .remake-note p+p{margin-top:12px}
+  .remake-note a{color:var(--blue)}
+</style>
 </head>
 <body class="subpage">
 <header class="bar">
@@ -28,22 +36,45 @@
   <section class="hero">
     <a class="back" href="index.html#products">← Back to products</a><br>
     <img class="mark-lg" src="remake-icon.svg" alt="">
-    <span class="eyebrow">Browser experience</span>
+    <span class="eyebrow">Browser game · WebGPU</span>
     <h1>Iron Key Remake</h1>
-    <p class="lede">Play the WebAssembly and WebGPU port in a dedicated, full-window game page.</p>
-    <div class="btns">
-      <a class="btn arrow" id="launch-remake" hidden>Launch game</a>
-      <a class="btn alt" href="games.html">Browse games</a>
-    </div>
-    <p id="remake-status" role="status" aria-live="polite">Checking hosting configuration…</p>
+    <p class="lede">Choose a graphics profile, then open the game in its own tab for a full-window session.</p>
+    <p id="remake-status" role="status" aria-live="polite">Checking game host…</p>
+    <p><a class="btn alt" id="remake-checks" href="https://gta5-87g.pages.dev/__support/" target="_blank" rel="noopener noreferrer">Check browser support</a></p>
   </section>
   <section class="band alt">
-    <h2>Before you play</h2>
-    <p class="sect">Use a recent Chrome or Edge with WebGPU and hardware acceleration. The first session streams large game assets and may take time.</p>
+    <h2>Choose a graphics profile</h2>
+    <p class="sect">First start can take several minutes while the game loads data and prepares shaders. FPS values are limits, not guaranteed frame rates.</p>
+    <div class="grid3 launch-grid">
+      <article>
+        <span class="profile-tag">Lower load</span><h3>Efficiency</h3>
+        <p>720p, light graphics, shadows off, 30 FPS cap. Recommended for a first try or a laptop.</p>
+        <a class="btn arrow profile-link" data-profile="efficiency" href="https://gta5-87g.pages.dev/?low=1&amp;fps=30&amp;res=1280x720&amp;shadows=0" target="_blank" rel="noopener noreferrer">Launch Efficiency</a>
+      </article>
+      <article>
+        <span class="profile-tag">Everyday play</span><h3>Balanced</h3>
+        <p>720p, light graphics, shadows off, 60 FPS cap. A practical starting point after compatibility checks.</p>
+        <a class="btn arrow profile-link" data-profile="balanced" href="https://gta5-87g.pages.dev/?low=1&amp;fps=60&amp;res=1280x720&amp;shadows=0" target="_blank" rel="noopener noreferrer">Launch Balanced</a>
+      </article>
+      <article>
+        <span class="profile-tag">More detail</span><h3>Quality</h3>
+        <p>1080p with full graphics and shadows, 60 FPS cap. Needs more graphics and memory headroom.</p>
+        <a class="btn arrow profile-link" data-profile="quality" href="https://gta5-87g.pages.dev/?fps=60&amp;res=1920x1080&amp;shadows=1" target="_blank" rel="noopener noreferrer">Launch Quality</a>
+      </article>
+    </div>
+    <div class="notice remake-note">
+      <strong>How this version runs</strong>
+      <p>The game opens directly from a static browser host in a top-level tab. Its large files are split into cacheable pieces, so Iron Key’s website does not proxy or re-download the whole game through its small web service.</p>
+      <p>This community build needs recent Chrome or Edge, hardware acceleration, WebGPU, shared memory and substantial device memory. A launch screen or loading percentage alone does not confirm the world is ready.</p>
+      <p>Use the in-game <strong>Back to games</strong> link to return to Iron Key. Because the game runs on another origin, Iron Key cannot make that external page close its tab automatically.</p>
+    </div>
+  </section>
+  <section class="band">
+    <h2>Controls</h2>
     <div class="grid3">
-      <article><h3>Controls</h3><p>Move with W A S D. Click the game to capture the mouse. Press Esc to release it.</p></article>
-      <article><h3>Fullscreen</h3><p>The game page has a fullscreen button. Your browser may ask for a click first.</p></article>
-      <article><h3>Hosting</h3><p>The game needs a separate Node service and an authorized game bundle. <a href="https://github.com/Summy-org/Iron-Key/blob/main/services/iron-key-remake/README.md">Deployment guide</a></p></article>
+      <article><h3>Keyboard and mouse</h3><p>Move with W A S D. Click the game to capture the mouse; press Esc to release it.</p></article>
+      <article><h3>Fullscreen</h3><p>Use the game’s Fullscreen button after it opens. The browser requires a click to enter fullscreen.</p></article>
+      <article><h3>Need help?</h3><p>Open the browser support page for compatibility checks, troubleshooting and diagnostics.</p></article>
     </div>
   </section>
 </main>
@@ -54,11 +85,10 @@
     <div><h4>Community</h4><a href="discord.html">Discord</a></div>
     <div><h4>Legal</h4><a href="terms.html">Terms of Service</a></div>
   </div>
-  <p class="fine">Iron Key Syndicate. The port is an independent community project.</p>
+  <p class="fine">Iron Key Syndicate. The browser port is an independent community project.</p>
 </footer>
-<script src="remake.js" defer></script>
 <script data-goatcounter="https://ironkey.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script src="remake.js" defer></script>
 <script src="tos.js" defer></script>
 </body>
 </html>
-
