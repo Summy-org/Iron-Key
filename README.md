@@ -21,7 +21,7 @@ Some devices — school laptops, work machines, locked-down tablets — block sp
 | **IronKey Zero** | v2 available | A custom Minecraft launcher. Self-contained, no setup required. |
 | **Media-Key** | Available | A custom media player for organizing and watching your own video files. Self-contained, no setup required. Built by Freedom Guy. |
 | **Iron Key Games** | Available | A searchable browser game catalog credited to Freedom-guy. |
-| **Iron Key Remake** | Community host | WebGPU browser game launched in a separate top-level tab with Efficiency, Balanced and Quality profiles. The game bundle is hosted outside this repository. |
+| **Iron Key Remake** | Iron Key player | WebGPU browser game launched in a separate top-level tab with Efficiency, Balanced and Quality profiles. The player streams requested game files from the configured archive using byte ranges. |
 
 Visit the site for current status, and check the changelog or our Discord for updates. More tools for other blocked software are planned.
 
