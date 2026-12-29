@@ -53,6 +53,11 @@ test("serves the native player, isolated assets and batched byte ranges", async 
     assert.match(playerMarkup, /id="fs"/);
     assert.match(playerMarkup, /id="iron-key-retry"/);
     assert.match(playerMarkup, /Back to games/);
+    assert.match(playerMarkup, /map5: \\['Iron Key 5'/);
+    assert.match(playerMarkup, /map6: \\['Iron Key 6'/);
+    assert.match(playerMarkup, /Loading Sandbox Mode: Iron Key 5/);
+    assert.match(playerMarkup, /Loading Sandbox Mode: Iron Key 6/);
+    assert.doesNotMatch(playerMarkup, /Iron Key (?:Remake|Alternate) Map/);
     assert.doesNotMatch(playerMarkup, /<iframe\b/);
     const status = await (await fetch(base + "/__status")).json();
     assert.equal(status.mode, "remote");
