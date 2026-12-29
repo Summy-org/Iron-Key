@@ -221,21 +221,21 @@ let stopTitle = () => {};
 // ---- start choice: Story Mode / Sandbox Mode, and Sandbox Mode's map, in the title screen's button bar ---------------------------------------------------------
 // The game's own loading-time choice (CLoadingScreens::RefreshButtonLayout: "Loading Story Mode" with a spinner, "Online" as a button) with Sandbox Mode in the
 // Online slot. Buttons are laid out like updateButtonLayout: the spinner item rightmost; on PC the icons are key caps (a click works too). Enter = Story Mode;
-// Space = Sandbox Mode, which asks for the map: 5 = the Iron Key Remake map, 6 = "Iron Key Alternate Map" (the env_test level), Backspace = back. The choice goes into the engine's
+// Space = Sandbox Mode, which asks for the map: 5 = Iron Key 5, 6 = Iron Key 6 (the env_test level), Backspace = back. The choice goes into the engine's
 // input block (WasmInputBlock.startMode, wasm/platform/input/browser_input_wasm.cpp): 1 = Story Mode (the release startup: a new game from the Prologue),
-// 2 = Sandbox Mode on the Iron Key Remake map (free roam at a random spot with every weapon), 3 = Sandbox Mode on env_test. It can change until the engine takes it
+// 2 = Sandbox Mode on Iron Key 5 (free roam at a random spot with every weapon), 3 = Sandbox Mode on Iron Key 6 (env_test). It can change until the engine takes it
 // (where it reads -level, about 62 % into the load; it waits there if nothing was chosen, and the page then pulses the key caps); after that only the chosen
 // item stays. ?mode=story|sandbox chooses up front (with &map=env_test for Sandbox Mode on env_test).
 let startMode = q.get('mode') === 'story' ? 1 : q.get('mode') === 'sandbox' ? (q.get('map') === 'env_test' ? 3 : 2) : 0;
 let startModeWord = null, startCommitted = false, pickingMap = false, waitingChoice = false;		// waitingChoice: the engine waits for the choice
 const ACTS = {		// button: text, key cap, key codes
 	back: ['Back', 'Backspace', ['Backspace']],
-	map5: ['Iron Key Remake Map', '5', ['Digit5', 'Numpad5']],
-	map6: ['Iron Key Alternate Map', '6', ['Digit6', 'Numpad6']],
+	map5: ['Iron Key 5', '5', ['Digit5', 'Numpad5']],
+	map6: ['Iron Key 6', '6', ['Digit6', 'Numpad6']],
 	sandbox: ['Sandbox Mode', 'Space', ['Space']],
 	story: ['Story Mode', 'Enter', ['Enter', 'NumpadEnter']],
 };
-const LOADING = { 1: 'Loading Story Mode', 2: 'Loading Sandbox Mode: Iron Key Remake Map', 3: 'Loading Sandbox Mode: Iron Key Alternate Map' };
+const LOADING = { 1: 'Loading Story Mode', 2: 'Loading Sandbox Mode: Iron Key 5', 3: 'Loading Sandbox Mode: Iron Key 6' };
 const modesEl = document.getElementById('modes'), modeButtons = [...modesEl.querySelectorAll('button')];
 const isMode = (act) => act === 'story' || act === 'sandbox';
 const showModes = () => {
