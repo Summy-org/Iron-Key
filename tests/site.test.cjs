@@ -137,14 +137,22 @@ test("IronKey Zero highlights and downloads v2 while retaining the previous vers
   assert.match(read("README.md"), /\*\*IronKey Zero\*\* \| v2 available/);
 });
 
-test("Iron Key Remake is the sixth product and does not fake availability", () => {
+test("Iron Key Remake uses the Iron Key player and first-party browser check", () => {
   const home = read("index.html");
   const productCards = (home.match(/class="product" href=/g) || []).length;
   assert.equal(productCards, 6);
   assert.match(home, /<strong>6<\/strong><span>Products<\/span>/);
   assert.match(home, /href="remake\.html"/);
-  assert.match(read("remake.html"), /id="launch-remake" hidden/);
-  assert.match(read("remake.js"), /Hosting setup required/);
-  assert.match(read("remake-config.json"), /"playUrl": ""/);
+  const page = read("remake.html");
+  assert.doesNotMatch(page, /<iframe\b/i);
+  assert.match(page, /id="run-browser-check"/);
+  assert.doesNotMatch(page, /gta5-87g\.pages\.dev|__support/);
+  assert.match(page, /target="_blank" rel="noopener noreferrer"/);
+  assert.match(page, /data-profile="efficiency"/);
+  assert.match(page, /data-profile="balanced"/);
+  assert.match(page, /data-profile="quality"/);
+  const config = JSON.parse(read("remake-config.json"));
+  assert.equal(new URL(config.playUrl).origin, "https://iron-key-remake.onrender.com");
+  assert.match(read("remake.js"), /Shared memory/);
+  assert.match(read("remake.js"), /Basic browser checks passed/);
 });
-
