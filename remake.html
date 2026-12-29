@@ -4,15 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Iron Key Remake — Iron Key Syndicate</title>
-<meta name="description" content="Launch the community browser build of Iron Key Remake from Iron Key Syndicate.">
+<meta name="description" content="Launch the Iron Key Remake browser player from Iron Key Syndicate.">
 <meta property="og:title" content="Iron Key Remake — Iron Key Syndicate">
-<meta property="og:description" content="A WebGPU browser game with selectable performance profiles.">
+<meta property="og:description" content="An Iron Key WebGPU browser game with selectable performance profiles.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://summy-org.github.io/Iron-Key/remake.html">
 <meta property="og:image" content="https://summy-org.github.io/Iron-Key/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="remake-icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
   .launch-grid article{display:flex;flex-direction:column;gap:12px}
@@ -22,6 +21,10 @@
   .remake-note{max-width:780px;margin:28px auto 0}
   .remake-note p+p{margin-top:12px}
   .remake-note a{color:var(--blue)}
+  #browser-check-results{max-width:700px;margin:24px auto 0;text-align:left}
+  #browser-check-results ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:9px}
+  #browser-check-results li{padding:11px 14px;background:var(--panel);border:1px solid var(--line);border-radius:9px}
+  #browser-check-results li strong{display:inline-block;min-width:7.5em}
 </style>
 </head>
 <body class="subpage">
@@ -36,11 +39,12 @@
   <section class="hero">
     <a class="back" href="index.html#products">← Back to products</a><br>
     <img class="mark-lg" src="remake-icon.svg" alt="">
-    <span class="eyebrow">Browser game · WebGPU</span>
+    <span class="eyebrow">Iron Key browser game · WebGPU</span>
     <h1>Iron Key Remake</h1>
     <p class="lede">Choose a graphics profile, then open the game in its own tab for a full-window session.</p>
-    <p id="remake-status" role="status" aria-live="polite">Checking game host…</p>
-    <p><a class="btn alt" id="remake-checks" href="https://gta5-87g.pages.dev/__support/" target="_blank" rel="noopener noreferrer">Check browser support</a></p>
+    <p id="remake-status" role="status" aria-live="polite">Connecting to the Iron Key player…</p>
+    <p><button class="btn alt" id="run-browser-check" type="button">Check this browser</button></p>
+    <section id="browser-check-results" aria-live="polite" hidden></section>
   </section>
   <section class="band alt">
     <h2>Choose a graphics profile</h2>
@@ -49,24 +53,24 @@
       <article>
         <span class="profile-tag">Lower load</span><h3>Efficiency</h3>
         <p>720p, light graphics, shadows off, 30 FPS cap. Recommended for a first try or a laptop.</p>
-        <a class="btn arrow profile-link" data-profile="efficiency" href="https://gta5-87g.pages.dev/?low=1&amp;fps=30&amp;res=1280x720&amp;shadows=0" target="_blank" rel="noopener noreferrer">Launch Efficiency</a>
+        <a class="btn arrow profile-link" data-profile="efficiency" href="https://iron-key-remake.onrender.com/play?low=1&amp;fps=30&amp;res=1280x720&amp;shadows=0" target="_blank" rel="noopener noreferrer">Launch Efficiency</a>
       </article>
       <article>
         <span class="profile-tag">Everyday play</span><h3>Balanced</h3>
         <p>720p, light graphics, shadows off, 60 FPS cap. A practical starting point after compatibility checks.</p>
-        <a class="btn arrow profile-link" data-profile="balanced" href="https://gta5-87g.pages.dev/?low=1&amp;fps=60&amp;res=1280x720&amp;shadows=0" target="_blank" rel="noopener noreferrer">Launch Balanced</a>
+        <a class="btn arrow profile-link" data-profile="balanced" href="https://iron-key-remake.onrender.com/play?low=1&amp;fps=60&amp;res=1280x720&amp;shadows=0" target="_blank" rel="noopener noreferrer">Launch Balanced</a>
       </article>
       <article>
         <span class="profile-tag">More detail</span><h3>Quality</h3>
         <p>1080p with full graphics and shadows, 60 FPS cap. Needs more graphics and memory headroom.</p>
-        <a class="btn arrow profile-link" data-profile="quality" href="https://gta5-87g.pages.dev/?fps=60&amp;res=1920x1080&amp;shadows=1" target="_blank" rel="noopener noreferrer">Launch Quality</a>
+        <a class="btn arrow profile-link" data-profile="quality" href="https://iron-key-remake.onrender.com/play?fps=60&amp;res=1920x1080&amp;shadows=1" target="_blank" rel="noopener noreferrer">Launch Quality</a>
       </article>
     </div>
     <div class="notice remake-note">
       <strong>How this version runs</strong>
-      <p>The game opens directly from a static browser host in a top-level tab. Its large files are split into cacheable pieces, so Iron Key’s website does not proxy or re-download the whole game through its small web service.</p>
-      <p>This community build needs recent Chrome or Edge, hardware acceleration, WebGPU, shared memory and substantial device memory. A launch screen or loading percentage alone does not confirm the world is ready.</p>
-      <p>Use the in-game <strong>Back to games</strong> link to return to Iron Key. Because the game runs on another origin, Iron Key cannot make that external page close its tab automatically.</p>
+      <p>The Iron Key player streams only the game files it needs from the supplied archive using byte ranges. It does not download the full archive into the player server.</p>
+      <p>The game needs recent Chrome or Edge, hardware acceleration, WebGPU, shared memory and substantial device memory. First launch can take several minutes while game files and shaders load.</p>
+      <p>The player opens in a separate tab with an Iron Key toolbar, fullscreen button, controls and a Back to games link.</p>
     </div>
   </section>
   <section class="band">
@@ -74,7 +78,7 @@
     <div class="grid3">
       <article><h3>Keyboard and mouse</h3><p>Move with W A S D. Click the game to capture the mouse; press Esc to release it.</p></article>
       <article><h3>Fullscreen</h3><p>Use the game’s Fullscreen button after it opens. The browser requires a click to enter fullscreen.</p></article>
-      <article><h3>Need help?</h3><p>Open the browser support page for compatibility checks, troubleshooting and diagnostics.</p></article>
+      <article><h3>Need help?</h3><p>Run the browser check above. The player also shows a clear message if its graphics or shared-memory requirements are unavailable.</p></article>
     </div>
   </section>
 </main>
